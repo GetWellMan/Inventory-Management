@@ -1,0 +1,247 @@
+{
+  "storeName": "Document Type: SALES INVOICE",
+  "items": [
+    {
+      "name": "Premium Rice 25kg Sack",
+      "quantity": 1,
+      "price": 46.0
+    },
+    {
+      "name": "Refined Cooking Oil IL",
+      "quantity": 1,
+      "price": 13.0
+    },
+    {
+      "name": "Canned Sardines 155g",
+      "quantity": 1,
+      "price": 9999999.0
+    },
+    {
+      "name": "Instant Noodles Family",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Coffee 3-in-l Mix 30 Sachets",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Laundry Detergent Powder Ikg",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Dishwashing Liquid",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Bath Soap 135g Bar",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Shampoo Sachet 12m1 x 12pcs",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Toothpaste 15@g Family Size",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Condensed Milk Can",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Soy Sauce IL Bottle",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Vinegar White IL Bottle",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Sugar Refined Ikg Pack",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Salt Iodized Ikg Pack",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Black Pepper Ground",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Flour All -Purpose Ikg",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Baking",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Tomato",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Tissue",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Powder",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Sauce Ikg Pouch",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Paper Toilet Roll",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "12pcs",
+      "quantity": 1,
+      "price": 0.0
+    }
+  ],
+  "totalAmount": 10000058.0,
+  "receiptDate": "2025-11-27",
+  "receiptType": "bir",
+  "birFields": {
+    "seller_address": {
+      "value": "789 Industrial Drive, Valenzuela",
+      "confidence": 0.72
+    },
+    "seller_tin": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "seller_registered_name": {
+      "value": "Document Type: SALES INVOICE",
+      "confidence": 0.62
+    },
+    "seller_business_style": {
+      "value": "Bay Mart Superstore",
+      "confidence": 0.6799999999999999
+    },
+    "buyer_name": {
+      "value": "Name: ESTRELLA MANUFACTURING INC.",
+      "confidence": 0.6
+    },
+    "buyer_address": {
+      "value": "Address: 789 Industrial Drive, Valenzuela",
+      "confidence": 0.66
+    },
+    "buyer_tin": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "receipt_serial": {
+      "value": ".",
+      "confidence": 0.5800000000000001
+    },
+    "invoice_number": {
+      "value": ".",
+      "confidence": 0.5800000000000001
+    },
+    "atp_number": {
+      "value": ".",
+      "confidence": 0.5800000000000001
+    },
+    "document_type": {
+      "value": "invoice",
+      "confidence": 0.9
+    },
+    "transaction_date": {
+      "value": "11/26/2025",
+      "confidence": 0.8800000000000001
+    },
+    "goods_description": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "goods_quantity": {
+      "value": "25; 50; 75; 30; 60; 80; 45; 20; 35; 55; 65; 70; 90; 50; 30; 25; 60",
+      "confidence": 0.85
+    },
+    "unit_cost": {
+      "value": "850.00; 165.00; 215.00; 125.00; 225.00",
+      "confidence": 0.85
+    },
+    "total_sales_amount": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "less_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "add_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "total_amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_amount": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_registration_status": {
+      "value": "registered",
+      "confidence": 0.9
+    },
+    "vat_tin": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "vatable_sales": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_exempt": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "zero_rated": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "authorized_signatory": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "software_accreditation": {
+      "value": "POS-2@24-ACC-987654321",
+      "confidence": 0.66
+    },
+    "bir_compliance_indicator": {
+      "value": "present",
+      "confidence": 0.6
+    }
+  },
+  "rawText": "Document Type: SALES INVOICE\r\nInvoice No. :\r\nDate: November 26, 2025\r\nATP No. :\r\nAccreditation No..\r\nPOS-ACC-2@24-987654321\r\nSOLD TO:\r\nName: ESTRELLA MANUFACTURING INC.\r\nAddress: 789 Industrial Drive, Valenzuela\r\nTIN:\r\nMANILA BAY TRADING CORPORATION\r\n\"Bay Mart Superstore\"\r\nUnit 5B, Coastal Plaza Building, 1234 Roxas Boulevard\r\nMalate, Manila Philippines\r\nTIN:\r\n.00\r\n.00\r\nP28 .50\r\n.00\r\n375.00\r\n.00\r\nP55.OO\r\n.00\r\nP32.OO\r\n.00\r\nP48 . 00\r\n.00\r\n.00\r\nP68.OO\r\n.00\r\nP72 .00\r\n.00\r\nP38.OO\r\n\u2022 00\r\nP85.OO\r\n.00\r\nP22 .00\r\n.00\r\nP95 .00\r\n.00\r\nP68.OO\r\n\u2022 00\r\n.00\r\n875.00\r\n.00\r\nVAT REGISTERED\r\ncity 1440\r\nBottle\r\nPack\r\nQty\r\n25\r\n50\r\n75\r\n30\r\n60\r\n80\r\n45\r\n20\r\n35\r\n55\r\n65\r\n70\r\n90\r\n50\r\n30\r\n25\r\n60\r\nItems\r\nPremium Rice 25kg Sack\r\nRefined Cooking Oil IL\r\nCanned Sardines 155g\r\nInstant Noodles Family\r\nCoffee 3-in-l Mix 30 Sachets\r\nLaundry Detergent Powder Ikg\r\nDishwashing Liquid\r\nBath Soap 135g Bar\r\nShampoo Sachet 12m1 x 12pcs\r\nToothpaste 15@g Family Size\r\nCondensed Milk Can\r\nSoy Sauce IL Bottle\r\nVinegar White IL Bottle\r\nSugar Refined Ikg Pack\r\nSalt Iodized Ikg Pack\r\nBlack Pepper Ground\r\nFlour All -Purpose Ikg\r\nBaking\r\nTomato\r\nTissue\r\nPowder\r\nSauce Ikg Pouch\r\nPaper Toilet Roll\r\n12pcs\r\nUnit Price\r\nPl, 850 .00\r\nP165 .00\r\nP215 .00\r\nP125 .00\r\nP145 . OO\r\nP115 . OO\r\nP225 .00\r\nVATab1e sales :\r\nVAT (12%):\r\nVAT. Exempt sales:\r\nZero-Rated Sales:\r\nTOTAL AMOUNT DUE:\r\nAmount\r\nP46,\r\nP13,\r\nP113, 214.29\r\nP13, 585 71\r\nP126, 800\r\nVAT\r\nVAT\r\nMin\r\nMax\r\nTIN:\r\nStatus: VAT Registered\r\n9999999\r\nMaria Santos\r\nEffective Date:\r\nJanuary 1,\r\nAuthorized Representative\r\n\"THIS INVOJCE/RECEJPT SHALL BE VALID FOR FIVE (5) YEARS FROM THE DATE OF ATP\"\r\nBTR-Registered Receipt Format - compliant with BIR Revenue Regulations\r\nsoftware Accreditation: POS-2@24-ACC-987654321\r\n"
+}

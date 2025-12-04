@@ -1,0 +1,198 @@
+{
+  "storeName": "MANILA BAY TRADING CORPORATION",
+  "items": [
+    {
+      "name": "P r elliitnn",
+      "quantity": 1,
+      "price": 46250.0
+    },
+    {
+      "name": "Refined",
+      "quantity": 1,
+      "price": 8250.0
+    },
+    {
+      "name": "Unit",
+      "quantity": 1,
+      "price": 3375.0
+    },
+    {
+      "name": "Rice 25k g Sack",
+      "quantity": 1,
+      "price": 450.0
+    },
+    {
+      "name": "Cooking",
+      "quantity": 1,
+      "price": 3300.0
+    },
+    {
+      "name": "Canned Sa rd-ines",
+      "quantity": 1,
+      "price": 2560.0
+    },
+    {
+      "name": "In sta Noodles",
+      "quantity": 1,
+      "price": 2900.0
+    },
+    {
+      "name": "Oil IL",
+      "quantity": 1,
+      "price": 470.0
+    },
+    {
+      "name": "1550",
+      "quantity": 1,
+      "price": 5950.0
+    },
+    {
+      "name": "Fanlily",
+      "quantity": 1,
+      "price": 1980.0
+    },
+    {
+      "name": "pack",
+      "quantity": 1,
+      "price": 3800.0
+    },
+    {
+      "name": "L a Lindry Detergervt Powder 1k q",
+      "quantity": 1,
+      "price": 2875.0
+    },
+    {
+      "name": "Bath soap 1350 Bar",
+      "quantity": 1,
+      "price": 13500.0
+    },
+    {
+      "name": "-root h paste 15Dg Fanlily Size",
+      "quantity": 1,
+      "price": 126.0
+    }
+  ],
+  "totalAmount": 95786.0,
+  "receiptDate": "2025-12-01",
+  "receiptType": "bir",
+  "formatDetected": "tabular",
+  "birFields": {
+    "seller_address": {
+      "value": "VAT REGISTERED, 26,, Accreditation No - -, SOLD TO:, Name: I, Address: /d9",
+      "confidence": 0.99
+    },
+    "seller_tin": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "seller_registered_name": {
+      "value": "MANILA BAY TRADING CORPORATION",
+      "confidence": 0.74
+    },
+    "seller_business_style": {
+      "value": "Bay Mart Superstore",
+      "confidence": 0.89
+    },
+    "buyer_name": {
+      "value": "re\"",
+      "confidence": 0.69
+    },
+    "buyer_address": {
+      "value": "Address: /d9",
+      "confidence": 0.8400000000000001
+    },
+    "buyer_tin": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "receipt_serial": {
+      "value": "-",
+      "confidence": 0.8250000000000001
+    },
+    "invoice_number": {
+      "value": "-",
+      "confidence": 0.8
+    },
+    "atp_number": {
+      "value": "-:",
+      "confidence": 0.8
+    },
+    "document_type": {
+      "value": "invoice",
+      "confidence": 0.9
+    },
+    "transaction_date": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "goods_description": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "goods_quantity": {
+      "value": "25; 75; 40; 60; 45; 20; 55; 65; 70; 40; 25; 60; 1550",
+      "confidence": 0.85
+    },
+    "unit_cost": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "total_sales_amount": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "less_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "add_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "total_amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_amount": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_registration_status": {
+      "value": "registered",
+      "confidence": 0.9
+    },
+    "vat_tin": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "vatable_sales": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_exempt": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "zero_rated": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "authorized_signatory": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "software_accreditation": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "bir_compliance_indicator": {
+      "value": "unknown",
+      "confidence": 0.3
+    }
+  },
+  "rawText": "MANILA BAY TRADING CORPORATION\r\n\"Bay Mart Superstore\"\r\nVAT REGISTERED\r\n26,\r\nATP No-: -1\r\nAccreditation No - -\r\nSOLD TO:\r\nName: I\r\nAddress: /d9\r\nTIN: 98\r\nDocu\u2022nent Type\r\n[ S INVOICI\r\nInvoice No- :\r\nDate:\r\np 28 . 50\r\n850 .00\r\np 45 . 00\r\np 32.00\r\np 48 . 00\r\np 68.00\r\nP 72.00\r\n.00\r\np 85.00\r\nP22.OO\r\nP95 .00\r\np 68.00\r\np 45 . 00\r\nper,) b\r\nPOS- ACC - - 98 1\r\ns I RI II A MANI_JI-AC I NC\r\nI 1.1\r\ni al ive, Val a\r\nQty\r\n25\r\n5@\r\n75\r\n40\r\n60\r\n8@\r\n45\r\n20\r\n55\r\n65\r\n70\r\n40\r\n5@\r\n25\r\n60\r\nItems\r\nP r elliitnn\r\nRefined\r\nUnit\r\nRice 25k g Sack\r\nCooking\r\nCanned Sa rd-ines\r\nIn sta Noodles\r\nOil IL\r\n1550\r\nFanlily\r\npack\r\nCoffee 3-111--1 Mix 30 Sac I-1e-L-s\r\nL a Lindry Detergervt Powder 1k q\r\nBath soap 1350 Bar\r\n-root h paste 15Dg Fanlily Size\r\nSoy Sauce IL Bottle\r\nVinegar White I-L Bottle\r\nSugar I-Refil)ecl I-kg Pack\r\nSalt loclized I-kg Pack\r\nBlack Pepper Ground\r\nFlour A-II rpose I-kg\r\nBa ing\r\n-I-ollia to\r\n-issue\r\nPowder I-O@q\r\nSauce\r\npaper\r\nI-kg Pouch\r\nToilet Roll\r\n12pcs\r\nPrice\r\nPl, .00\r\nP 215 . 00\r\nP 1.4b . 00\r\nP 225.00\r\nVATab1e Sales:\r\nVAT (12%) :\r\nVAT -Exempt Sales:\r\nZero-Ratecl Sales:\r\nTOTAL AMOUNT DUE:\r\nAmount\r\np 4-6, 250 . 00\r\nP 8, 250.00\r\nP3, 375.00\r\n450.00\r\nP3, 300.00\r\nP2, 560.00\r\nP2, 1.60 . OO\r\nP2, 900.00\r\n470.00\r\nP5, 950.00\r\nP-1, 980.00\r\nP3, 800.00\r\nPl, .00\r\nP2, 875.00\r\nP-13, 500.00\r\nP126,\r\nVAT\r\nVAT\r\nMi n\r\nTIN: -1 73 /89\r\nStatus: VAT Roqic_;\r\nNo -\r\nNo -\r\nMaria Sail los\r\n\"TIIT.C -rtvvorcr ru-crTPT VAI TD rore r T vr (5) YEAR.' rreom DATE or ATP\"\r\nRegi -\r\nCc.nnpl iant 1-1' i t h g T R lat ions\r\nSof t '...i Accr t at ion: POS-\r\nACC\r\n"
+}

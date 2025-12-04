@@ -1,0 +1,182 @@
+{
+  "storeName": "BAYSHORE RETAIL CORPORATION",
+  "items": [
+    {
+      "name": "Premium Rice (25kg)",
+      "quantity": 5,
+      "price": 1450.0
+    },
+    {
+      "name": "Cooking Oil (IL)",
+      "quantity": 6,
+      "price": 185.0
+    },
+    {
+      "name": "Canned Goods Assorted",
+      "quantity": 24,
+      "price": 45.0
+    },
+    {
+      "name": "Fresh Eggs (30pcs)",
+      "quantity": 3,
+      "price": 250.0
+    },
+    {
+      "name": "Instant Noodles Box",
+      "quantity": 4,
+      "price": 375.5
+    },
+    {
+      "name": "Coffee 3-in-l Mix (30s)",
+      "quantity": 2,
+      "price": 285.0
+    },
+    {
+      "name": "Detergent Powder (3kg)",
+      "quantity": 3,
+      "price": 425.0
+    },
+    {
+      "name": "Soy Sauce (IL)",
+      "quantity": 4,
+      "price": 95.0
+    },
+    {
+      "name": "Bottled Water (6L)",
+      "quantity": 8,
+      "price": 55.0
+    },
+    {
+      "name": "Sugar Brown (Ikg)",
+      "quantity": 5,
+      "price": 78.0
+    },
+    {
+      "name": "Tissue Paper (12 rolls)",
+      "quantity": 2,
+      "price": 165.0
+    }
+  ],
+  "totalAmount": 15077.0,
+  "receiptDate": "2025-12-01",
+  "receiptType": "bir",
+  "birFields": {
+    "seller_address": {
+      "value": "2nd Floor, Marina Bay Complex, 789 Coastal Road, Pasay City, Metro Manila, Philippines 1308",
+      "confidence": 0.7799999999999999
+    },
+    "seller_tin": {
+      "value": "234-567-890-000",
+      "confidence": 0.8400000000000001
+    },
+    "seller_registered_name": {
+      "value": "BAYSHORE RETAIL CORPORATION",
+      "confidence": 0.62
+    },
+    "seller_business_style": {
+      "value": "Bay Essentials Supermart",
+      "confidence": 0.6799999999999999
+    },
+    "buyer_name": {
+      "value": "Roberto dela Cruz",
+      "confidence": 0.6
+    },
+    "buyer_address": {
+      "value": "88 Mabuhay Avenue, Bagong Silang, Caloocan City, Metro Manila",
+      "confidence": 0.66
+    },
+    "buyer_tin": {
+      "value": "345-678-901-000",
+      "confidence": 0.8600000000000001
+    },
+    "receipt_serial": {
+      "value": "3-2024-012489",
+      "confidence": 0.69
+    },
+    "invoice_number": {
+      "value": "3-2024-012489",
+      "confidence": 0.69
+    },
+    "atp_number": {
+      "value": "2024-042-987654-000008",
+      "confidence": 0.8800000000000001
+    },
+    "document_type": {
+      "value": "invoice",
+      "confidence": 0.9
+    },
+    "transaction_date": {
+      "value": "11/11/2024",
+      "confidence": 0.8800000000000001
+    },
+    "goods_description": {
+      "value": "Premium Rice (25kg); Cooking Oil (IL); Canned Goods Assorted; Fresh Eggs (30pcs); Instant Noodles Box; Coffee 3-in-l Mix (30s); Detergent Powder (3kg); Soy Sauce (IL); Bottled Water (6L); Sugar Brown (Ikg)",
+      "confidence": 0.8
+    },
+    "goods_quantity": {
+      "value": "5; 6; 24; 3; 4; 2; 3; 4; 8; 5; 2",
+      "confidence": 0.85
+    },
+    "unit_cost": {
+      "value": "1450.00; 185.00; 45.00; 250.00; 375.50; 285.00; 425.00; 95.00; 55.00; 78.00; 165.00",
+      "confidence": 0.85
+    },
+    "total_sales_amount": {
+      "value": 14926.0,
+      "confidence": 0.8800000000000001
+    },
+    "less_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "add_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "total_amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_amount": {
+      "value": 1599.21,
+      "confidence": 0.89
+    },
+    "vat_registration_status": {
+      "value": "registered",
+      "confidence": 0.8
+    },
+    "vat_tin": {
+      "value": "234-567-890-000",
+      "confidence": 0.8
+    },
+    "vatable_sales": {
+      "value": 13326.79,
+      "confidence": 0.89
+    },
+    "vat_exempt": {
+      "value": 0.0,
+      "confidence": 0.89
+    },
+    "zero_rated": {
+      "value": 0.0,
+      "confidence": 0.89
+    },
+    "authorized_signatory": {
+      "value": "Ramon B. Villanueva - Branch Supervisor",
+      "confidence": 0.6799999999999999
+    },
+    "software_accreditation": {
+      "value": "RetailTech Systems Corp.",
+      "confidence": 0.6799999999999999
+    },
+    "bir_compliance_indicator": {
+      "value": "compliant",
+      "confidence": 0.95
+    }
+  },
+  "rawText": "BAYSHORE RETAIL CORPORATION\r\n\"Bay Essentials Supermart\"\r\n2nd Floor, Marina Bay Complex\r\n789 Coastal Road, Pasay City\r\nMetro Manila, Philippines 1308\r\nTIN: 234-567-890-000\r\nVAT REG TIN: 234-567-890-000\r\nSALES INVOICE\r\n[nvoice No:\r\nDate:\r\nTime:\r\nSOLD To:\r\nRoberto dela Cruz\r\n88 Mabuhay Avenue, Bagong Silang\r\nCaloocan City, Metro Manila\r\nTIN: 345-678-901-000\r\nITEMS\r\nPremium Rice (25kg)\r\nCooking Oil (IL)\r\nCanned Goods Assorted\r\nFresh Eggs (30pcs)\r\nInstant Noodles Box\r\nCoffee 3-in-l Mix (30s)\r\nDetergent Powder (3kg)\r\nSoy Sauce (IL)\r\nBottled Water (6L)\r\nSugar Brown (Ikg)\r\nTissue Paper (12 rolls)\r\nVATable Sales:\r\nVAT-Exempt Sales:\r\nZero-Rated Sales:\r\nVAT Amount (12%):\r\nTOTAL AMOUNT DUE:\r\nQTY\r\n5\r\n6\r\n24\r\n3\r\n4\r\n2\r\n3\r\n4\r\n8\r\n5\r\n2\r\nUNIT PRICE\r\n1,450.00\r\n185.00\r\n45.00\r\n250.00\r\n375.50\r\n285.00\r\n425.00\r\n95.00\r\n55.00\r\n78.00\r\n165.00\r\n3-2024-012489\r\nNovember 11, 2024\r\nAMOUNT\r\n7,250.00\r\n1,110.00\r\n1,080.00\r\n750.00\r\n1,502.00\r\n570.00\r\n1,275.00\r\n380.00\r\n440.00\r\n390.00\r\n330.00\r\nP 13,326.79\r\nP 0.00\r\nP 0.00\r\nP 1,599.21\r\nP 14,926.00\r\nAuthorized Signature\r\nRamon B. Villanueva - Branch Supervisor\r\nTHIS INVOICE/RECEIPT SHALL BE VALID FOR\r\nFIVE (5) YEARS FROM THE DATE OF ATP\r\nATP No: 2024-042-987654-000008\r\nDate Issued: March 8, 2024\r\nValid Until: March 7, 2029\r\nRange: 3-2024-000001 to 3-2024-075000\r\nAccredited System: RetailTech Systems Corp.\r\nPermit No: FP032024-567-0089123\r\n\"THIS DOCUMENT IS NOT VALID FOR CLAIM OF INPUT TAX\"\r\nBIR Registered Official Receipt\r\n"
+}

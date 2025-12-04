@@ -1,0 +1,39 @@
+@/components/  @/node-mailer/  @/pages/  @/python/  @/python/processed_receipts/  @/python/uploads/  @/scripts/  @/styles/ 
+
+
+cd C:\xampp\htdocs\InventoryManagementSystem\python
+& "D:\Python\python.exe" -m pip install -r requirements.txt
+
+
+
+& "D:\Python\python.exe" api_server.py
+
+
+@/components/  @/node-mailer/  @/pages/  @/python/  @/python/processed_receipts/  @/python/uploads/  @/scripts/  @/styles/ 
+
+Can you improve the OCR processing to be able to scan BIR compliant receipts?
+
+
+Here are the fields:
+1. Seller Registered Name
+2.	Seller Business Style / Trade Name
+3.	Seller Business Address
+4.	Seller Taxpayer Identification Number (TIN)
+5.	Buyer Name (required if sale ≥ ₱1,000)
+6.	Buyer Address (required if sale ≥ ₱1,000)
+7.	Buyer Taxpayer Identification Number (TIN) (required if sale ≥ ₱1,000)
+8.	Transaction Date (Date of Receipt/Invoice Issue)
+9.	Receipt / Invoice Serial Number
+10.	Authority To Print (ATP) Number or System Accreditation Number
+11.	Document Type Label (e.g., “Invoice”)
+12.	Description of Goods Sold / Services Rendered
+13.	Quantity of Goods / Services
+14.	Unit Cost of Goods / Services
+15.	Total Sales Amount
+16.	VAT or Percentage Tax Amount (Shown Separately)
+17.	Seller VAT Registration Status (e.g., “VAT Registered”)
+18.	Seller VAT Identification Number (VAT TIN)
+19.	VAT Breakdown (e.g., VATable Sales, VAT-Exempt, Zero-Rated, 12% VAT)
+20.	Authorized Signatory or Issuer’s Signature (Printed or Digital)
+21.	Software or Printer Accreditation Number (if printed or electronic)
+22.	BIR-Registered Receipt Format Compliance Indicator

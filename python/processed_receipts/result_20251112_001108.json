@@ -1,0 +1,126 @@
+{
+  "storeName": "ABC SUPPLIERS INC",
+  "items": [],
+  "totalAmount": 0.0,
+  "receiptDate": "11/05/2025",
+  "receiptType": "thermal",
+  "birFields": {
+    "seller_address": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "seller_tin": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "seller_registered_name": {
+      "value": "ABC SUPPLIERS INC",
+      "confidence": 0.62
+    },
+    "seller_business_style": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "buyer_name": {
+      "value": "s",
+      "confidence": 0.5
+    },
+    "buyer_address": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "buyer_tin": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "receipt_serial": {
+      "value": "SIR-2024-1001",
+      "confidence": 0.6
+    },
+    "invoice_number": {
+      "value": "SIR-2024-1001",
+      "confidence": 0.62
+    },
+    "atp_number": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "document_type": {
+      "value": "receipt",
+      "confidence": 0.9
+    },
+    "transaction_date": {
+      "value": "11/05/2025",
+      "confidence": 0.8800000000000001
+    },
+    "goods_description": {
+      "value": "Tel: (02) 1234-",
+      "confidence": 0.7
+    },
+    "goods_quantity": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "unit_cost": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "total_sales_amount": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "less_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "add_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "total_amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_amount": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_registration_status": {
+      "value": "unknown",
+      "confidence": 0.5
+    },
+    "vat_tin": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "vatable_sales": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_exempt": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "zero_rated": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "authorized_signatory": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "software_accreditation": {
+      "value": "",
+      "confidence": 0.0
+    },
+    "bir_compliance_indicator": {
+      "value": "",
+      "confidence": 0.0
+    }
+  },
+  "rawText": "ABC SUPPLIERS INC\r\n123 Business St, Metro Manila\r\nTel: (02) 1234-5678\r\nReceipt No: SIR-2024-1001\r\nDate: 11/05/2025\r\nCashier: Maria Santos\r\nITEM\r\nCoffee Beans Premium\r\nFresh Milk IL\r\nWhite Sugar 1 kg\r\nAll Purpose Flour\r\nCooking Oil IL\r\nTable Salt\r\nSUBTOTAL:\r\nVAT (12%):\r\nQTY PRICE\r\nlx\r\n450.00\r\n375.00\r\n120.00\r\n200.00\r\n540.00\r\n25.00\r\n1,710.00\r\n205.20\r\n"
+}

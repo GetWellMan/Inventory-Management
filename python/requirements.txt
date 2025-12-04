@@ -1,0 +1,18 @@
+# Web Framework
+Flask==3.0.3
+flask-cors==4.0.1
+
+# Image Processing
+opencv-python==4.9.0.80
+Pillow==10.2.0
+numpy==1.26.4
+
+# OCR Libraries
+pytesseract==0.3.10
+
+# HTTP Requests
+requests==2.31.0
+
+# Utilities
+python-dateutil==2.8.2
+Werkzeug==3.0.3

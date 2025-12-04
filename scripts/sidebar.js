@@ -1,0 +1,266 @@
+const sidebarConfig = [
+    {
+        id: 'dashboard',
+        title: 'Dashboard',
+        icon: 'fas fa-tachometer-alt',
+        path: 'pages/dashboard.html',
+        permission: ['admin', 'manager']
+    },
+    {
+        id: 'inventory',
+        title: 'Inventory Management',
+        icon: 'fas fa-box',
+        path: 'pages/inventory.html',
+        permission: ['admin', 'manager', 'cashier', 'staff']
+    },
+    {
+        id: 'ocr',
+        title: 'OCR Processing',
+        icon: 'fas fa-file-invoice',
+        path: 'pages/ocr.html',
+        permission: ['admin', 'manager', 'cashier', 'staff']
+    },
+    {
+        id: 'reports',
+        title: 'Reports',
+        icon: 'fas fa-file-alt',
+        path: 'pages/reports.html',
+        permission: ['admin', 'manager']
+    },
+    {
+        id: 'users',
+        title: 'User Management',
+        icon: 'fas fa-users',
+        path: 'pages/users.html',
+        permission: ['admin', 'manager']
+    },
+    {
+        id: 'audit-logs',
+        title: 'Audit Logs',
+        icon: 'fas fa-clipboard-list',
+        path: 'pages/audit_logs.html',
+        permission: ['admin', 'manager']
+    }
+];
+
+async function loadSidebar() {
+    try {
+        const response = await fetch('../components/sidebar.html');
+        const sidebarContent = await response.text();
+        const appContainer = document.querySelector('.app-container');
+        
+        if (appContainer) {
+            appContainer.insertAdjacentHTML('afterbegin', sidebarContent);
+            
+            // Mark current page as active
+            const currentPage = window.location.pathname.split('/').pop();
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                if (item.getAttribute('href').includes(currentPage)) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Load user info and apply role-based access control
+            await loadUserInfo();
+            await applyRoleBasedAccess();
+            await updateLowStockIndicator();
+
+            // Setup sign out button
+            const signOutBtn = document.querySelector('.sign-out-btn');
+            if (signOutBtn) {
+                signOutBtn.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    
+                    // Confirm logout
+                    const confirmLogout = confirm('Are you sure you want to sign out?');
+                    if (!confirmLogout) {
+                        return;
+                    }
+                    
+                    try {
+                        // Change button text to show loading
+                        const originalHTML = signOutBtn.innerHTML;
+                        signOutBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Signing out...</span>';
+                        signOutBtn.style.pointerEvents = 'none';
+                        
+                        const { error } = await supabaseClient.auth.signOut();
+                        if (error) throw error;
+                        
+                        // Show success message and wait before redirect
+                        if (window.utils && window.utils.showToast) {
+                            window.utils.showToast('Signing out...', 'success');
+                            setTimeout(() => {
+                                window.location.href = '../pages/auth.html?logged_out=true';
+                            }, 1000);
+                        } else {
+                            alert('✅ You have been signed out successfully');
+                            window.location.href = '../pages/auth.html?logged_out=true';
+                        }
+                        
+                    } catch (error) {
+                        console.error('Error signing out:', error);
+                        signOutBtn.innerHTML = originalHTML;
+                        signOutBtn.style.pointerEvents = 'auto';
+                        
+                        if (window.utils && window.utils.showToast) {
+                            window.utils.showToast('Error signing out: ' + error.message, 'error');
+                        } else {
+                            alert('❌ Error signing out: ' + error.message);
+                        }
+                    }
+                });
+            }
+
+            console.log('Sidebar loaded successfully');
+            
+            // Trigger mobile responsive initialization after sidebar is loaded
+            if (window.mobileResponsive) {
+                window.mobileResponsive.init();
+            }
+        }
+    } catch (error) {
+        console.error('Error loading sidebar:', error);
+    }
+}
+
+async function loadUserInfo() {
+    try {
+        const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
+        
+        if (authError) throw authError;
+        if (!user) {
+            console.warn('No authenticated user found');
+            return;
+        }
+
+        const { data: userData, error: dbError } = await supabaseClient
+            .from('users')
+            .select('first_name, last_name, email, role')
+            .eq('user_id', user.id)
+            .single();
+
+        if (dbError) {
+            console.error('Error fetching user data:', dbError);
+            updateUserDisplay(null, user.email);
+            return;
+        }
+        updateUserDisplay(userData, user.email);
+        
+        // Store user role for access control
+        window.currentUserRole = userData?.role || 'staff';
+
+    } catch (error) {
+        console.error('Error loading user info:', error);
+    }
+}
+
+async function applyRoleBasedAccess() {
+    // Wait for user role to be loaded
+    let attempts = 0;
+    while (!window.currentUserRole && attempts < 10) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        attempts++;
+    }
+    
+    const userRole = window.currentUserRole || 'staff';
+    const navItems = document.querySelectorAll('.nav-item[data-permission]');
+    
+    navItems.forEach(item => {
+        const allowedRoles = item.getAttribute('data-permission').split(',');
+        if (!allowedRoles.includes(userRole)) {
+            item.style.display = 'none';
+        }
+    });
+    
+    // Hide empty section headers
+    const sidebarSections = document.querySelectorAll('.sidebar-section');
+    sidebarSections.forEach(section => {
+        const visibleItems = Array.from(section.querySelectorAll('.nav-item')).filter(item => {
+            return item.style.display !== 'none';
+        });
+        
+        if (visibleItems.length === 0) {
+            section.style.display = 'none';
+        }
+    });
+}
+
+async function checkLowStockItems() {
+    try {
+        const { data: lowStockItems } = await supabaseClient
+            .from('inventory_stock')
+            .select('quantity') 
+            .lt('quantity', 10)
+            .gt('quantity', 0);
+
+        return lowStockItems && lowStockItems.length > 0;
+    } catch (error) {
+        console.error('Error checking low stock items:', error);
+        return false;
+    }
+}
+
+async function checkOutOfStockItems() {
+    try {
+        const { data: outOfStockItems } = await supabaseClient
+            .from('inventory_stock')
+            .select('quantity')
+            .eq('quantity', 0);
+
+        return outOfStockItems && outOfStockItems.length > 0;
+    } catch (error) {
+        console.error('Error checking out of stock items:', error);
+        return false;
+    }
+}
+
+async function updateLowStockIndicator() {
+    try {
+        const hasLowStock = await checkLowStockItems();
+        const hasOutOfStock = await checkOutOfStockItems();
+        const dashboardNavItem = document.querySelector('a[href="../pages/dashboard.html"]');
+        const indicatorDot = dashboardNavItem ? dashboardNavItem.querySelector('.indicator-dot') : null;
+
+        if (indicatorDot) {
+            if (hasOutOfStock) {
+                indicatorDot.style.display = 'block';
+                indicatorDot.classList.add('flashing');
+                indicatorDot.classList.remove('low-stock');
+            } else if (hasLowStock) {
+                indicatorDot.style.display = 'block';
+                indicatorDot.classList.add('low-stock');
+                indicatorDot.classList.remove('flashing');
+            } else {
+                indicatorDot.style.display = 'none';
+                indicatorDot.classList.remove('low-stock', 'flashing');
+            }
+        }
+    } catch (error) {
+        console.error('Error updating low stock indicator:', error);
+    }
+}
+
+function updateUserDisplay(userData, fallbackEmail) {
+    const userNameElement = document.querySelector('.user-name');
+    const userRoleElement = document.querySelector('.user-role');
+
+    if (userData && userData.first_name && userData.last_name) {
+        if (userNameElement) {
+            userNameElement.textContent = `${userData.first_name} ${userData.last_name}`;
+        }
+        if (userRoleElement) {
+            const roleText = userData.role ? userData.role.charAt(0).toUpperCase() + userData.role.slice(1) : 'User';
+            userRoleElement.textContent = roleText;
+        }
+    } else {    
+        if (userNameElement) {
+            userNameElement.textContent = fallbackEmail || 'Guest';
+        }
+        if (userRoleElement) {
+            userRoleElement.textContent = '';
+        }
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadSidebar);

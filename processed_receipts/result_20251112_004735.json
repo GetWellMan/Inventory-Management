@@ -1,0 +1,126 @@
+{
+  "storeName": "GOLDEN HARVEST TRADING INC",
+  "items": [],
+  "totalAmount": 0.0,
+  "receiptDate": "2025-11-12",
+  "receiptType": "bir",
+  "birFields": {
+    "seller_address": {
+      "value": "THE DATE OF ATP",
+      "confidence": 0.6
+    },
+    "seller_tin": {
+      "value": "456-789-123-000",
+      "confidence": 0.8400000000000001
+    },
+    "seller_registered_name": {
+      "value": "GOLDEN HARVEST TRADING INC",
+      "confidence": 0.62
+    },
+    "seller_business_style": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "buyer_name": {
+      "value": "Maria Santos",
+      "confidence": 0.6
+    },
+    "buyer_address": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "buyer_tin": {
+      "value": "987-654-321-000",
+      "confidence": 0.8600000000000001
+    },
+    "receipt_serial": {
+      "value": "Date:",
+      "confidence": 0.6
+    },
+    "invoice_number": {
+      "value": "Date:",
+      "confidence": 0.62
+    },
+    "atp_number": {
+      "value": "2024-085-123456-000012",
+      "confidence": 0.8800000000000001
+    },
+    "document_type": {
+      "value": "invoice",
+      "confidence": 0.9
+    },
+    "transaction_date": {
+      "value": "Nov",
+      "confidence": 0.56
+    },
+    "goods_description": {
+      "value": "Rizal, Philippines; 3-2024-; November 10,; p 4,; P 4,; ATP No: 2024-085-123456-; Valid until: January 14,; Range: 3-2024-000001 to 3-2024-; Permit No: FP082024-123-",
+      "confidence": 0.7
+    },
+    "goods_quantity": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "unit_cost": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "total_sales_amount": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "less_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "add_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "total_amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_amount": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_registration_status": {
+      "value": "registered",
+      "confidence": 0.8
+    },
+    "vat_tin": {
+      "value": "456-789-123-000",
+      "confidence": 0.8
+    },
+    "vatable_sales": {
+      "value": 12.0,
+      "confidence": 0.8400000000000001
+    },
+    "vat_exempt": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "zero_rated": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "authorized_signatory": {
+      "value": "Jennifer R. Cruz - Store Manager",
+      "confidence": 0.6799999999999999
+    },
+    "software_accreditation": {
+      "value": "CloudPOS Solutions Inc.",
+      "confidence": 0.6799999999999999
+    },
+    "bir_compliance_indicator": {
+      "value": "compliant",
+      "confidence": 0.95
+    }
+  },
+  "rawText": "GOLDEN HARVEST TRADING INC\r\n\"Harvest Fresh Market\"\r\nUnit 5B, Cityscape Building\r\n123 Bonifacio Avenue, Antipolo City\r\nRizal, Philippines 1870\r\nTIN: 456-789-123-000\r\nVAT REG TIN: 456-789-123-000\r\nSALES INVOICE\r\n[nvoice No:\r\nDate:\r\nTime:\r\nSOLD To:\r\nMaria Santos\r\n45 Sampaguita Street\r\nMarikina City, Metro Manila\r\nTIN: 987-654-321-000\r\nDESCRIPTION\r\nPremium Rice (25kg)\r\nCooking Oil (IL)\r\nCanned Goods Assorted\r\nFresh Eggs (30pcs)\r\nInstant Noodles Box\r\nVATable Sales:\r\nVAT-Exempt Sales:\r\nZero-Rated Sales:\r\nVAT Amount (12%):\r\nTOTAL AMOUNT DUE:\r\nQTY\r\n2\r\n3\r\n12\r\n1\r\n2\r\nUNIT PRICE\r\n1,450.00\r\n185.00\r\n45.00\r\n250.00\r\n375.50\r\n3-2024-008756\r\nNovember 10, 2024\r\nAMOUNT\r\n2,900.00\r\n555.00\r\n540.00\r\n250.00\r\n751.00\r\np 4,460.71\r\nP 0.00\r\nP 0.00\r\nP 535.29\r\nP 4,996.00\r\nAuthorized Signature\r\nJennifer R. Cruz - Store Manager\r\nTHIS INVOICE/RECEIPT SHALL BE VALID FOR\r\nFIVE (5) YEARS FROM THE DATE OF ATP\r\nATP No: 2024-085-123456-000012\r\nDate Issued: January 15, 2024\r\nValid until: January 14, 2029\r\nRange: 3-2024-000001 to 3-2024-050000\r\nAccredited System: CloudPOS Solutions Inc.\r\nPermit No: FP082024-123-0045678\r\n\"THIS DOCUMENT IS NOT VALID FOR CLAIM OF INPUT TAX\"\r\nBIR Registered Official Receipt\r\n"
+}

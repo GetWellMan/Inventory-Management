@@ -1,0 +1,152 @@
+{
+  "storeName": "METRO DIGITAL ELECTRONICS INC",
+  "items": [
+    {
+      "name": "Wireless Earbuds Pro",
+      "quantity": 1,
+      "price": 3850.0
+    },
+    {
+      "name": "USB-C Fast Charger 65W",
+      "quantity": 2,
+      "price": 1295.0
+    },
+    {
+      "name": "Phone Screen Protector",
+      "quantity": 3,
+      "price": 450.0
+    },
+    {
+      "name": "Portable Power Bank 20000mAh",
+      "quantity": 1,
+      "price": 2150.0
+    },
+    {
+      "name": "HDMI Cable 2m Premium",
+      "quantity": 2,
+      "price": 385.0
+    }
+  ],
+  "totalAmount": 10710.0,
+  "receiptDate": "2025-12-01",
+  "receiptType": "bir",
+  "birFields": {
+    "seller_address": {
+      "value": "Ground Floor, Cybergate Plaza, 456 EDSA cor. Shaw Boulevard, Mandaluyong City, Metro Manila, Philippines 1552",
+      "confidence": 0.7799999999999999
+    },
+    "seller_tin": {
+      "value": "678-901-234-000",
+      "confidence": 0.8400000000000001
+    },
+    "seller_registered_name": {
+      "value": "METRO DIGITAL ELECTRONICS INC",
+      "confidence": 0.62
+    },
+    "seller_business_style": {
+      "value": "TechZone Gadget Store",
+      "confidence": 0.6799999999999999
+    },
+    "buyer_name": {
+      "value": "re\"",
+      "confidence": 0.6
+    },
+    "buyer_address": {
+      "value": "12 Acacia Residences, Magallanes Village, Makati City, Metro Manila",
+      "confidence": 0.66
+    },
+    "buyer_tin": {
+      "value": "123-456-789-000",
+      "confidence": 0.8600000000000001
+    },
+    "receipt_serial": {
+      "value": "3-2024-005632",
+      "confidence": 0.69
+    },
+    "invoice_number": {
+      "value": "3-2024-005632",
+      "confidence": 0.69
+    },
+    "atp_number": {
+      "value": "2024-017-654321-000025",
+      "confidence": 0.8800000000000001
+    },
+    "document_type": {
+      "value": "invoice",
+      "confidence": 0.9
+    },
+    "transaction_date": {
+      "value": "11/12/2024",
+      "confidence": 0.8800000000000001
+    },
+    "goods_description": {
+      "value": "Wireless Earbuds Pro; USB-C Fast Charger 65W; Phone Screen Protector; Portable Power Bank 20000mAh; HDMI Cable 2m Premium",
+      "confidence": 0.8
+    },
+    "goods_quantity": {
+      "value": "1; 2; 3; 1; 2",
+      "confidence": 0.85
+    },
+    "unit_cost": {
+      "value": "3850.00; 1295.00; 450.00; 2150.00; 385.00",
+      "confidence": 0.85
+    },
+    "total_sales_amount": {
+      "value": 10760.0,
+      "confidence": 0.8800000000000001
+    },
+    "less_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "add_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "total_amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_amount": {
+      "value": 1152.86,
+      "confidence": 0.89
+    },
+    "vat_registration_status": {
+      "value": "registered",
+      "confidence": 0.8
+    },
+    "vat_tin": {
+      "value": "678-901-234-000",
+      "confidence": 0.8
+    },
+    "vatable_sales": {
+      "value": 9607.14,
+      "confidence": 0.89
+    },
+    "vat_exempt": {
+      "value": 0.0,
+      "confidence": 0.89
+    },
+    "zero_rated": {
+      "value": 0.0,
+      "confidence": 0.89
+    },
+    "authorized_signatory": {
+      "value": "Carlos M. Bautista - Sales Manager",
+      "confidence": 0.6799999999999999
+    },
+    "software_accreditation": {
+      "value": "SmartRetail POS Solutions",
+      "confidence": 0.6799999999999999
+    },
+    "bir_compliance_indicator": {
+      "value": "compliant",
+      "confidence": 0.95
+    }
+  },
+  "rawText": "METRO DIGITAL ELECTRONICS INC\r\n\"TechZone Gadget Store\"\r\nGround Floor, Cybergate Plaza\r\n456 EDSA cor. Shaw Boulevard, Mandaluyong City\r\nMetro Manila, Philippines 1552\r\nTIN: 678-901-234-000\r\nVAT REG TIN: 678-901-234-000\r\nSALES INVOICE\r\n[nvoice No:\r\nDate:\r\nTime:\r\nSOLD To:\r\nPatricia Anne Reyes\r\n12 Acacia Residences, Magallanes Village\r\nMakati City, Metro Manila\r\nTIN: 123-456-789-000\r\nITEMS\r\nWireless Earbuds Pro\r\nUSB-C Fast Charger 65W\r\nPhone Screen Protector\r\nPortable Power Bank 20000mAh\r\nHDMI Cable 2m Premium\r\nVATable Sales:\r\nVAT-Exempt Sales:\r\nZero-Rated Sales:\r\nVAT Amount (12%):\r\nTOTAL AMOUNT DUE:\r\nQTY\r\n1\r\n2\r\n3\r\n1\r\n2\r\nUNIT PRICE\r\n3,850.00\r\n1,295.00\r\n450.00\r\n2,150.00\r\n385.00\r\n3-2024-005632\r\nNovember 12, 2024\r\nAMOUNT\r\n3,850.00\r\n2,590.00\r\n1,350.00\r\n2,150.00\r\n770.00\r\nP 9,607.14\r\nP 0.00\r\nP 0.00\r\nP 1,152.86\r\nP 10,760.00\r\nAuthorized Signature\r\nCarlos M. Bautista - Sales Manager\r\nTHIS INVOICE/RECEIPT SHALL BE VALID FOR\r\nFIVE (5) YEARS FROM THE DATE OF ATP\r\nATP No: 2024-017-654321-000025\r\nDate Issued: February 20, 2024\r\nValid Until: February 19, 2029\r\nRange: 3-2024-000001 to 3-2024-030000\r\nAccredited System: SmartRetail POS Solutions\r\nPermit No: FP022024-890-0012345\r\n\"THIS DOCUMENT IS NOT VALID FOR CLAIM OF INPUT TAX\"\r\nBIR Registered Official Receipt\r\n"
+}

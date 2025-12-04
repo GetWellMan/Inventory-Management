@@ -1,0 +1,126 @@
+{
+  "storeName": "SALES INVOICE",
+  "items": [],
+  "totalAmount": 0.0,
+  "receiptDate": "2025-11-22",
+  "receiptType": "bir",
+  "birFields": {
+    "seller_address": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "seller_tin": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "seller_registered_name": {
+      "value": "SALES INVOICE",
+      "confidence": 0.62
+    },
+    "seller_business_style": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "buyer_name": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "buyer_address": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "buyer_tin": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "receipt_serial": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "invoice_number": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "atp_number": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "document_type": {
+      "value": "invoice",
+      "confidence": 0.9
+    },
+    "transaction_date": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "goods_description": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "goods_quantity": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "unit_cost": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "total_sales_amount": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "less_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "add_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "total_amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_amount": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_registration_status": {
+      "value": "unknown",
+      "confidence": 0.5
+    },
+    "vat_tin": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "vatable_sales": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_exempt": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "zero_rated": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "authorized_signatory": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "software_accreditation": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "bir_compliance_indicator": {
+      "value": "unknown",
+      "confidence": 0.3
+    }
+  },
+  "rawText": "SALES INVOICE\r\nLEE\r\n9.\r\n?Sfi.\u2022\r\nsunp\r\nEUP\u2022a:\r\nmuns\r\nIWI\r\n"
+}

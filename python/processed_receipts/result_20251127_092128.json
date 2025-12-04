@@ -1,0 +1,147 @@
+{
+  "storeName": "",
+  "items": [
+    {
+      "name": "Premium Coffee Beans 25@g",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Organic Green Tea Box",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Chocolate Bar Assortment",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Pasta Premium Pack",
+      "quantity": 1,
+      "price": 0.0
+    }
+  ],
+  "totalAmount": 0.0,
+  "receiptDate": "2025-11-27",
+  "receiptType": "bir",
+  "birFields": {
+    "seller_address": {
+      "value": "Makati City, Philippines",
+      "confidence": 0.62
+    },
+    "seller_tin": {
+      "value": "123-456-789-999",
+      "confidence": 0.8400000000000001
+    },
+    "seller_registered_name": {
+      "value": "ITEMS",
+      "confidence": 0.6799999999999999
+    },
+    "seller_business_style": {
+      "value": "QuickShop Express)",
+      "confidence": 0.66
+    },
+    "buyer_name": {
+      "value": "Maria Santos",
+      "confidence": 0.6
+    },
+    "buyer_address": {
+      "value": "456 Bonifacio Street, Makati City, Metro Manila",
+      "confidence": 0.66
+    },
+    "buyer_tin": {
+      "value": "123-456-789-999",
+      "confidence": 0.8600000000000001
+    },
+    "receipt_serial": {
+      "value": "Date:",
+      "confidence": 0.6799999999999999
+    },
+    "invoice_number": {
+      "value": "Date:",
+      "confidence": 0.6799999999999999
+    },
+    "atp_number": {
+      "value": "Range:",
+      "confidence": 0.6799999999999999
+    },
+    "document_type": {
+      "value": "invoice",
+      "confidence": 0.9
+    },
+    "transaction_date": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "goods_description": {
+      "value": "Premium Coffee Beans 25@g; Organic Green Tea Box; Chocolate Bar Assortment; Pasta Premium Pack; Total Sales (Gross):; Less: Zero-Rated Sales:; VA Tab Ie :; VAT Amount (12%):; TOTAL AMOUNT DUE:; MANILA GENERAL STORE INc.; (Trading as: QuickShop Express); Unit 123 Pacific Tower Building; 1234 Rizal Avenue, Taguig City; Metro Manila, Philippines 1639; VAT REGISTERED; SALES INVOICE; P@.OO; P@.OO; QS-2025-@01847; November 27, 2@25; Pl, 359 , oo; P64@.OO; p 425; P2, 915, oo; P2, 693 , 57; P2, 915.00; Juan dela Cruz; Range: to; Date Issued: January 15, 2@25; Valid Until: January 14, 2@27; Printed by: TaxPr1nt Solutions Corp.; THIS DOCUMENT rs NOT VALID FOR; CLAIM OF I'VPUT TAX",
+      "confidence": 0.85
+    },
+    "goods_quantity": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "unit_cost": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "total_sales_amount": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "less_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "add_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "total_amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_amount": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_registration_status": {
+      "value": "registered",
+      "confidence": 0.9
+    },
+    "vat_tin": {
+      "value": "123-456-789-999",
+      "confidence": 0.8
+    },
+    "vatable_sales": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_exempt": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "zero_rated": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "authorized_signatory": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "software_accreditation": {
+      "value": "",
+      "confidence": 0.1
+    },
+    "bir_compliance_indicator": {
+      "value": "likely compliant",
+      "confidence": 0.7
+    }
+  },
+  "rawText": "Invoice No:\r\nDate:\r\nTime :\r\nSOLD TO:\r\nMaria Santos\r\n456 Bonifacio Street\r\nMakati City, Metro Manila\r\nTIN:\r\nITEMS\r\nPremium Coffee Beans 25@g\r\nOrganic Green Tea Box\r\nChocolate Bar Assortment\r\nPasta Premium Pack\r\nTotal Sales (Gross):\r\nLess: VAT -Exempt Sales:\r\nLess: Zero-Rated Sales:\r\nVA Tab Ie :\r\nVAT Amount (12%):\r\nTOTAL AMOUNT DUE:\r\nMANILA GENERAL STORE INc.\r\n(Trading as: QuickShop Express)\r\nUnit 123 Pacific Tower Building\r\n1234 Rizal Avenue, Taguig City\r\nMetro Manila, Philippines 1639\r\nTIN: 123-456-789-999\r\nVAT REG TIN:\r\nVAT REGISTERED\r\nSALES INVOICE\r\nP@.OO\r\nP@.OO\r\nQS-2025-@01847\r\nNovember 27, 2@25\r\n14 : 32 : 15\r\nPl, 359 , oo\r\nP64@.OO\r\np 425\r\nP2, 915, oo\r\nP2, 693 , 57\r\nP2, 915.00\r\nJuan dela Cruz\r\nAuthorized Representative\r\nATP No:\r\nRange: to\r\nDate Issued: January 15, 2@25\r\nValid Until: January 14, 2@27\r\nPrinter Accreditation No:\r\nPrinted by: TaxPr1nt Solutions Corp.\r\nAddress: Makati City, Philippines\r\nTIN:\r\nTHIS DOCUMENT rs NOT VALID FOR\r\nCLAIM OF I'VPUT TAX\r\nTHIS INVOICE/RECEIPT SHALL BE VAL XD FDR\r\nFIVE (5) YEARS FROM THE DATE OF ATP\r\n"
+}

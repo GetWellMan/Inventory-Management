@@ -1,0 +1,157 @@
+{
+  "storeName": "SKYLINE ELECTRONICS CORP.",
+  "items": [
+    {
+      "name": "Wireless Gaming Mouse Pro",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "Mechanical Keyboard RGB",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "USB-C Hub 7-in-l",
+      "quantity": 2,
+      "price": 0.0
+    },
+    {
+      "name": "Laptop Cooling Pad",
+      "quantity": 1,
+      "price": 0.0
+    },
+    {
+      "name": "HDMI Cable 3 Meter Premium",
+      "quantity": 3,
+      "price": 0.0
+    },
+    {
+      "name": "Webcam HD 1080p",
+      "quantity": 1,
+      "price": 0.0
+    }
+  ],
+  "totalAmount": 0.0,
+  "receiptDate": "2025-11-27",
+  "receiptType": "bir",
+  "birFields": {
+    "seller_address": {
+      "value": "THE DATE OF ATP",
+      "confidence": 0.6
+    },
+    "seller_tin": {
+      "value": "234-567-890-000",
+      "confidence": 0.8400000000000001
+    },
+    "seller_registered_name": {
+      "value": "SKYLINE ELECTRONICS CORP.",
+      "confidence": 0.62
+    },
+    "seller_business_style": {
+      "value": "TechHub Central",
+      "confidence": 0.66
+    },
+    "buyer_name": {
+      "value": "Roberto \"Bobby\" Fernandez",
+      "confidence": 0.6
+    },
+    "buyer_address": {
+      "value": "88 Mabini Street, Barangay San Isidro, Quezon City, Metro Manila 1114",
+      "confidence": 0.66
+    },
+    "buyer_tin": {
+      "value": "345-678-912-000",
+      "confidence": 0.8600000000000001
+    },
+    "receipt_serial": {
+      "value": "2025-192-567834",
+      "confidence": 0.69
+    },
+    "invoice_number": {
+      "value": "2025-192-567834",
+      "confidence": 0.69
+    },
+    "atp_number": {
+      "value": "2025-192-567834-000088",
+      "confidence": 0.8800000000000001
+    },
+    "document_type": {
+      "value": "invoice",
+      "confidence": 0.9
+    },
+    "transaction_date": {
+      "value": "11/27/2025",
+      "confidence": 0.8800000000000001
+    },
+    "goods_description": {
+      "value": "Wireless Gaming Mouse Pro; Mechanical Keyboard RGB; USB-C Hub 7-in-l; Laptop Cooling Pad; HDMI Cable 3 Meter Premium; Webcam HD 1080p; Zero-Rated Sales:; VAT Amount (12%):; TOTAL AMOUNT DUE:",
+      "confidence": 0.85
+    },
+    "goods_quantity": {
+      "value": "1; 1; 2; 1; 3; 1",
+      "confidence": 0.85
+    },
+    "unit_cost": {
+      "value": "2850.00; 4200.00; 1650.00; 980.00; 425.00; 3500.00",
+      "confidence": 0.85
+    },
+    "total_sales_amount": {
+      "value": 16105.0,
+      "confidence": 0.8800000000000001
+    },
+    "less_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "add_vat": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "total_amount_due": {
+      "value": 0.0,
+      "confidence": 0.1
+    },
+    "vat_amount": {
+      "value": 1697.68,
+      "confidence": 0.89
+    },
+    "vat_registration_status": {
+      "value": "registered",
+      "confidence": 0.8
+    },
+    "vat_tin": {
+      "value": "234-567-890-000",
+      "confidence": 0.8
+    },
+    "vatable_sales": {
+      "value": 14147.32,
+      "confidence": 0.89
+    },
+    "vat_exempt": {
+      "value": 0.0,
+      "confidence": 0.89
+    },
+    "zero_rated": {
+      "value": 0.0,
+      "confidence": 0.89
+    },
+    "authorized_signatory": {
+      "value": "UNIT PRICE",
+      "confidence": 0.6799999999999999
+    },
+    "software_accreditation": {
+      "value": "RetailTech Solutions Philippines Inc.",
+      "confidence": 0.6799999999999999
+    },
+    "bir_compliance_indicator": {
+      "value": "compliant",
+      "confidence": 0.95
+    }
+  },
+  "rawText": "SKYLINE ELECTRONICS CORP.\r\n\"TechHub Central\"\r\nGround Floor, Vista Mall Complex\r\n789 Ortigas Avenue Extension, Pasig City\r\nMetro Manila, Philippines 1605\r\nTIN: 234-567-890-000\r\nVAT REG TIN: 234-567-890-000\r\nOFFICIAL RECEIPT\r\nReceipt No:\r\nDate:\r\nTime:\r\nSOLD To:\r\nRoberto \"Bobby\" Fernandez\r\n88 Mabini Street, Barangay San Isidro\r\nQuezon City, Metro Manila 1114\r\nTIN: 345-678-912-000\r\nITEMS\r\nWireless Gaming Mouse Pro\r\nMechanical Keyboard RGB\r\nUSB-C Hub 7-in-l\r\nLaptop Cooling Pad\r\nHDMI Cable 3 Meter Premium\r\nWebcam HD 1080p\r\nVATable Sales:\r\nVAT-Exempt Sales:\r\nZero-Rated Sales:\r\nVAT Amount (12%):\r\nTOTAL AMOUNT DUE:\r\nQTY\r\n1\r\n1\r\n2\r\n1\r\n3\r\n1\r\nAuthorized Signature\r\nUNIT PRICE\r\n2,850.00\r\n4,200.00\r\n1,650.00\r\n980.00\r\n425.00\r\n3,500.00\r\nOR-2025-154382\r\nNovember 27, 2025\r\nAMOUNT\r\n2,850.00\r\n4,200.00\r\n3,300.00\r\n980.00\r\n1,275.00\r\n3,500.00\r\nP 14,147.32\r\nP 0.00\r\nP 0.00\r\nP 1,697.68\r\nP 16,105.00\r\nCarlos M. Reyes - Branch Supervisor\r\nTHIS INVOICE/RECEIPT SHALL BE VALID FOR\r\nFIVE (5) YEARS FROM THE DATE OF ATP\r\nATP No: 2025-192-567834-000088\r\nDate Issued: March 10, 2025\r\nValid Until: March 09, 2030\r\nRange: OR-2025-100001 to OR-2025-200000\r\nAccredited System: RetailTech Solutions Philippines Inc.\r\nPermit No: FP052025-456-0078912\r\n\"THIS DOCUMENT IS NOT VALID FOR CLAIM OF INPUT TAX\"\r\nBIR Registered Official Receipt\r\n"
+}
