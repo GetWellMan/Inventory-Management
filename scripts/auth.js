@@ -428,7 +428,7 @@ document.getElementById('signup-form').addEventListener('submit', async (e) => {
             phone_number: phone_number || 'none'
         });
 
-        const redirectUrl = 'http://localhost:3000/pages/auth.html';
+        const redirectUrl = 'https://inventory-management-2-fnr8.onrender.com/pages/auth.html';
         console.log('Email redirect URL:', redirectUrl);
         
         const { data: authData, error: authError } = await supabaseClient.auth.signUp({
