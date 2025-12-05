@@ -1,9 +1,67 @@
-<button class="mobile-menu-btn" aria-label="Toggle menu">
-    <i class="fas fa-bars"></i>
-</button>
+<!-- Mobile Header (visible only on mobile) -->
+<header class="mobile-header">
+    <div class="mobile-header-content">
+        <!-- Logo -->
+        <div class="mobile-logo">
+            <i class="fas fa-chart-bar"></i>
+            <span>Inventory System</span>
+        </div>
 
-<div class="sidebar-overlay"></div>
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
 
+    <!-- Mobile Dropdown Menu -->
+    <nav class="mobile-nav-dropdown" id="mobile-nav-dropdown">
+        <div class="mobile-nav-section">
+            <div class="mobile-section-title">Navigation</div>
+            <a href="../pages/dashboard.html" class="mobile-nav-item" data-permission="admin,manager">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="../pages/inventory.html" class="mobile-nav-item" data-permission="admin,manager,cashier,staff">
+                <i class="fas fa-box"></i>
+                <span>Inventory Management</span>
+            </a>
+            <a href="../pages/ocr.html" class="mobile-nav-item" data-permission="admin,manager,cashier,staff">
+                <i class="fas fa-file-invoice"></i>
+                <span>OCR Processing</span>
+            </a>
+            <a href="../pages/reports.html" class="mobile-nav-item" data-permission="admin,manager">
+                <i class="fas fa-file-alt"></i>
+                <span>Reports</span>
+            </a>
+        </div>
+
+        <div class="mobile-nav-section">
+            <div class="mobile-section-title">System</div>
+            <a href="../pages/users.html" class="mobile-nav-item" data-permission="admin,manager">
+                <i class="fas fa-users"></i>
+                <span>User Management</span>
+            </a>
+            <a href="../pages/audit_logs.html" class="mobile-nav-item" data-permission="admin,manager">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Audit Logs</span>
+            </a>
+        </div>
+
+        <div class="mobile-nav-footer">
+            <div class="mobile-user-info">
+                <p class="mobile-user-label">User</p>
+                <p class="mobile-user-name">Loading...</p>
+                <p class="mobile-user-role"></p>
+            </div>
+            <a href="#" class="mobile-sign-out-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Sign Out</span>
+            </a>
+        </div>
+    </nav>
+</header>
+
+<!-- Desktop Sidebar (visible only on desktop) -->
 <aside class="sidebar">
     <div class="sidebar-header">
         <div class="logo">
