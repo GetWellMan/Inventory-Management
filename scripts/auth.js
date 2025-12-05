@@ -1,3 +1,10 @@
+// Supabase client initialization
+const SUPABASE_URL = 'https://wxhkhxsxftundtrahpst.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_4rGJ415IEeVrkNwwyr2EMg_y1u-QpRl';
+const supabaseClient = window.createClient
+  ? window.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : (typeof createClient !== 'undefined' ? createClient(SUPABASE_URL, SUPABASE_KEY) : null);
+
 document.addEventListener('DOMContentLoaded', async () => {
     const params = new URLSearchParams(window.location.search);
     const error = params.get('error');
