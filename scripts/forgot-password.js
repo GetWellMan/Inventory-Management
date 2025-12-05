@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3001/api';
+const API_URL = 'https://inventory-management-forgot-server.onrender.com/api';
 
 document.addEventListener('DOMContentLoaded', () => {
     const forgotPasswordPage = document.getElementById('forgot-password-page');
