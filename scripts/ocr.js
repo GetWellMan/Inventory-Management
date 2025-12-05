@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 // Configuration for Python backend
-const PYTHON_API_URL = 'http://localhost:5000'; // Change if deployed elsewhere
+const PYTHON_API_URL = 'https://inventory-management-ci3m.onrender.com'; // Updated to deployed backend
 
 // Export to window immediately
 window.showReceiptTypeDialog = function() {
