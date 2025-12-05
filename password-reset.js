@@ -8,7 +8,7 @@ const router = express.Router();
 // Initialize Supabase client with service role key
 const supabase = createClient(
   process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_KEY // Service role key for admin operations
+  process.env.SUPABASE_KEY
 );
 
 // Configure nodemailer for Gmail

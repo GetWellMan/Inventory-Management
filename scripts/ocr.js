@@ -347,7 +347,7 @@ function calculateBIRValidation(birFields) {
         };
     }
 
-    // Calculate percentile-based confidence (75th percentile of valid fields)
+    // Calculate percentile-based confidence
     if (validFields.length === 0) {
         return { status: 'non_compliant', confidence: 0.1, lowConfidenceFields: [] };
     }
@@ -355,7 +355,7 @@ function calculateBIRValidation(birFields) {
     // Sort by confidence for percentile calculation
     validFields.sort((a, b) => a.confidence - b.confidence);
 
-    // Calculate 75th percentile (more robust than mean)
+    // Calculate 75th percentile 
     const percentileIndex = Math.floor(validFields.length * 0.75);
     const percentile75Confidence = validFields[percentileIndex]?.confidence || validFields[0].confidence;
 
