@@ -126,9 +126,9 @@ async function loadUserInfo() {
 }
 
 async function applyRoleBasedAccess() {
+    console.log('applyRoleBasedAccess: STARTING');
+    
     try {
-        console.log('applyRoleBasedAccess: STARTING');
-        
         // Wait for user role to be loaded
         let attempts = 0;
         while (!window.currentUserRole && attempts < 20) {
@@ -141,74 +141,65 @@ async function applyRoleBasedAccess() {
         console.log('Current User Role:', userRole);
         console.log('window.currentUserRole:', window.currentUserRole);
         console.log('Attempts to load role:', attempts);
-    
-    // Apply to both desktop and mobile nav items
-    const navItems = document.querySelectorAll('.nav-item[data-permission], .mobile-nav-item[data-permission]');
-    console.log('Found nav items:', navItems.length);
-    
-    navItems.forEach((item, index) => {
-        const permissionAttr = item.getAttribute('data-permission');
-        console.log(`Item ${index}:`, {
-            text: item.textContent.trim(),
-            permissionAttr: permissionAttr,
-            href: item.getAttribute('href')
+        
+        // Apply to both desktop and mobile nav items
+        const navItems = document.querySelectorAll('.nav-item[data-permission], .mobile-nav-item[data-permission]');
+        console.log('Found nav items:', navItems.length);
+        
+        navItems.forEach((item, index) => {
+            const permissionAttr = item.getAttribute('data-permission');
+            console.log(`Item ${index}:`, {
+                text: item.textContent.trim(),
+                permissionAttr: permissionAttr,
+                href: item.getAttribute('href')
+            });
+            
+            if (!permissionAttr) {
+                console.log(`  -> No permission attribute, keeping visible`);
+                return;
+            }
+            
+            const allowedRoles = permissionAttr.split(',').map(role => role.trim());
+            const isAllowed = allowedRoles.includes(userRole);
+            
+            console.log(`  -> Allowed roles: [${allowedRoles.join(', ')}]`);
+            console.log(`  -> Is allowed: ${isAllowed}`);
+            
+            if (!isAllowed) {
+                // Remove from DOM
+                item.remove();
+                console.log(`  -> REMOVED this item from DOM`);
+            } else {
+                console.log(`  -> Keeping visible`);
+            }
         });
         
-        if (!permissionAttr) {
-            console.log(`  -> No permission attribute, keeping visible`);
-            return;
-        }
-        
-        const allowedRoles = permissionAttr.split(',').map(role => role.trim());
-        const isAllowed = allowedRoles.includes(userRole);
-        
-        console.log(`  -> Allowed roles: [${allowedRoles.join(', ')}]`);
-        console.log(`  -> Is allowed: ${isAllowed}`);
-        
-        if (!isAllowed) {
-            // Multiple methods to ensure hiding
-            item.style.setProperty('display', 'none', 'important');
-            item.style.setProperty('visibility', 'hidden', 'important');
-            item.style.setProperty('height', '0', 'important');
-            item.style.setProperty('overflow', 'hidden', 'important');
-            item.style.setProperty('margin', '0', 'important');
-            item.style.setProperty('padding', '0', 'important');
-            item.style.setProperty('opacity', '0', 'important');
-            item.style.setProperty('pointer-events', 'none', 'important');
-            item.classList.add('role-hidden');
-            item.remove(); // Actually remove from DOM
-            console.log(`  -> HIDING and REMOVING this item`);
-        } else {
-            console.log(`  -> Keeping visible`);
-        }
-    });
-    
-    // Hide empty section headers (desktop)
-    const sidebarSections = document.querySelectorAll('.sidebar-section');
-    sidebarSections.forEach(section => {
-        const visibleItems = Array.from(section.querySelectorAll('.nav-item')).filter(item => {
-            return item.style.display !== 'none';
+        // Hide empty section headers (desktop)
+        const sidebarSections = document.querySelectorAll('.sidebar-section');
+        sidebarSections.forEach(section => {
+            const visibleItems = Array.from(section.querySelectorAll('.nav-item')).filter(item => {
+                return item.parentNode !== null; // Check if item still exists in DOM
+            });
+            
+            if (visibleItems.length === 0) {
+                section.style.display = 'none';
+            }
         });
-        
-        if (visibleItems.length === 0) {
-            section.style.display = 'none';
-        }
-    });
 
-    // Hide empty mobile sections
-    const mobileSections = document.querySelectorAll('.mobile-nav-section');
-    mobileSections.forEach(section => {
-        const visibleItems = Array.from(section.querySelectorAll('.mobile-nav-item')).filter(item => {
-            return item.style.display !== 'none';
+        // Hide empty mobile sections
+        const mobileSections = document.querySelectorAll('.mobile-nav-section');
+        mobileSections.forEach(section => {
+            const visibleItems = Array.from(section.querySelectorAll('.mobile-nav-item')).filter(item => {
+                return item.parentNode !== null; // Check if item still exists in DOM
+            });
+            
+            if (visibleItems.length === 0) {
+                section.style.display = 'none';
+            }
         });
         
-        if (visibleItems.length === 0) {
-            section.style.display = 'none';
-        }
-    });
-    
-    console.log('=== ROLE-BASED ACCESS CONTROL COMPLETE ===');
-    
+        console.log('=== ROLE-BASED ACCESS CONTROL COMPLETE ===');
+        
     } catch (error) {
         console.error('ERROR in applyRoleBasedAccess:', error);
         throw error;
