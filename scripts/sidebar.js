@@ -128,13 +128,17 @@ async function applyRoleBasedAccess() {
     }
     
     const userRole = window.currentUserRole || 'staff';
+    console.log('Applying role-based access for role:', userRole);
     
     // Apply to both desktop and mobile nav items
     const navItems = document.querySelectorAll('.nav-item[data-permission], .mobile-nav-item[data-permission]');
     
     navItems.forEach(item => {
-        const allowedRoles = item.getAttribute('data-permission').split(',');
-        if (!allowedRoles.includes(userRole)) {
+        const allowedRoles = item.getAttribute('data-permission').split(',').map(role => role.trim());
+        const isAllowed = allowedRoles.includes(userRole);
+        console.log('Nav item:', item.textContent.trim(), 'Allowed roles:', allowedRoles, 'User role:', userRole, 'Is allowed:', isAllowed);
+        
+        if (!isAllowed) {
             item.style.display = 'none';
         }
     });
