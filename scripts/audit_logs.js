@@ -762,6 +762,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const session = await requireAuth();
     if (!session) return;
     
+    // Check role access - only admin and manager can access audit logs
+    const hasAccess = await window.authHelpers.requireRole(['admin', 'manager']);
+    if (!hasAccess) return;
+    
     initializeEventListeners();
     await populateFilterDropdowns();
     await loadAuditLogs();
