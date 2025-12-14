@@ -21,7 +21,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         await ensureMinLoadingTime(startTime);
 
         if (session) {
-            redirectTo('pages/dashboard.html');
+            // Get user role for redirect
+            const { data: userProfile } = await supabase
+                .from('users')
+                .select('role')
+                .eq('user_id', session.user.id)
+                .single();
+            
+            const redirectPage = (userProfile?.role === 'cashier' || userProfile?.role === 'staff') 
+                ? 'pages/inventory.html' 
+                : 'pages/dashboard.html';
+            redirectTo(redirectPage);
         } else {
             redirectTo('pages/auth.html');
         }
