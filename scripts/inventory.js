@@ -1,13 +1,56 @@
 let currentEditingProductId = null;
 let currentAdjustingProductId = null;
+let currentUserRole = null;
 
 document.addEventListener('DOMContentLoaded', async () => {
     const session = await window.authHelpers.requireAuth();
     if (!session) return;
+    
+    // Get current user role
+    await loadUserRole();
+    
+    // Apply role-based access controls
+    applyRoleBasedAccess();
+    
     await loadInventory();
     setupEventListeners();
     setupRealtimeSubscriptions();
 });
+
+async function loadUserRole() {
+    try {
+        // Wait for window.currentUserRole to be set by sidebar.js
+        let attempts = 0;
+        while (!window.currentUserRole && attempts < 20) {
+            await new Promise(resolve => setTimeout(resolve, 100));
+            attempts++;
+        }
+        
+        currentUserRole = window.currentUserRole || 'staff';
+        console.log('Current user role:', currentUserRole);
+    } catch (error) {
+        console.error('Error loading user role:', error);
+        currentUserRole = 'staff';
+    }
+}
+
+function applyRoleBasedAccess() {
+    // Hide backup/restore buttons for staff and cashier roles
+    if (currentUserRole === 'staff' || currentUserRole === 'cashier') {
+        const backupRestoreButtons = document.querySelectorAll('.role-backup-restore');
+        backupRestoreButtons.forEach(btn => {
+            btn.style.display = 'none';
+        });
+    }
+    
+    // For cashiers: hide buttons that require staff or admin access
+    if (currentUserRole === 'cashier') {
+        const staffButtons = document.querySelectorAll('.role-requires-staff-or-admin');
+        staffButtons.forEach(btn => {
+            btn.style.display = 'none';
+        });
+    }
+}
 
 async function loadInventory(filters = {}) {
     try {
@@ -91,6 +134,28 @@ function displayInventory(products) {
             statusText = 'Low Stock';
         }
         
+        // Generate action buttons based on role
+        let actionButtons = '';
+        if (currentUserRole === 'cashier') {
+            // Cashiers get no action buttons (read-only view)
+            actionButtons = '<span style="color: var(--text-secondary); font-size: 12px;">View Only</span>';
+        } else {
+            // Staff and admins get full action buttons
+            actionButtons = `
+                <div class="action-btns">
+                    <button class="icon-btn adjust-btn" data-id="${product.product_id}" title="Adjust Stock">
+                        <i class="fas fa-boxes"></i>
+                    </button>
+                    <button class="icon-btn edit-btn" data-id="${product.product_id}" title="Edit Product">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="icon-btn delete delete-btn" data-id="${product.product_id}" title="Delete Product">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+        }
+        
         return `
             <tr data-product-id="${product.product_id}">
                 <td><strong>${product.product_name}</strong></td>
@@ -102,33 +167,26 @@ function displayInventory(products) {
                 <td>${formatCurrency(product.selling_price || 0)}</td>
                 <td><strong>${formatCurrency(totalValue)}</strong></td>
                 <td>
-                    <div class="action-btns">
-                        <button class="icon-btn adjust-btn" data-id="${product.product_id}" title="Adjust Stock">
-                            <i class="fas fa-boxes"></i>
-                        </button>
-                        <button class="icon-btn edit-btn" data-id="${product.product_id}" title="Edit Product">
-                            <i class="fas fa-edit"></i>
-                        </button>
-                        <button class="icon-btn delete delete-btn" data-id="${product.product_id}" title="Delete Product">
-                            <i class="fas fa-trash"></i>
-                        </button>
-                    </div>
+                    ${actionButtons}
                 </td>
             </tr>
         `;
     }).join('');
     
-    document.querySelectorAll('.adjust-btn').forEach(btn => {
-        btn.addEventListener('click', () => openStockAdjustmentModal(btn.dataset.id));
-    });
-    
-    document.querySelectorAll('.edit-btn').forEach(btn => {
-        btn.addEventListener('click', () => editProduct(btn.dataset.id));
-    });
-    
-    document.querySelectorAll('.delete-btn').forEach(btn => {
-        btn.addEventListener('click', () => deleteProduct(btn.dataset.id));
-    });
+    // Only attach event listeners if the buttons exist (not for cashiers)
+    if (currentUserRole !== 'cashier') {
+        document.querySelectorAll('.adjust-btn').forEach(btn => {
+            btn.addEventListener('click', () => openStockAdjustmentModal(btn.dataset.id));
+        });
+        
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', () => editProduct(btn.dataset.id));
+        });
+        
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', () => deleteProduct(btn.dataset.id));
+        });
+    }
 }
 
 function setupEventListeners() {
