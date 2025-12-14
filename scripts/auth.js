@@ -96,9 +96,20 @@ document.addEventListener('DOMContentLoaded', async () => {
                 console.error('Error fetching user profile:', userError);
             }
             
+            // Get user role for redirect
+            const { data: userProfile } = await supabaseClient
+                .from('users')
+                .select('role')
+                .eq('user_id', data.user.id)
+                .single();
+            
+            const redirectPage = (userProfile?.role === 'cashier' || userProfile?.role === 'staff') 
+                ? 'inventory.html' 
+                : 'dashboard.html';
+            
             window.history.replaceState({}, document.title, window.location.pathname);
-            alert('✅ Email confirmed successfully!\n\nRedirecting to dashboard...');
-            window.location.href = 'dashboard.html';
+            alert('✅ Email confirmed successfully!\n\nRedirecting...');
+            window.location.href = redirectPage;
             return;
             
         } catch (error) {
@@ -109,7 +120,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     const session = await window.authHelpers.checkAuth();
     if (session) {
-        window.location.href = 'dashboard.html';
+        // Get user role for redirect
+        const user = await window.authHelpers.getCurrentUser();
+        const { data: userProfile } = await supabaseClient
+            .from('users')
+            .select('role')
+            .eq('user_id', user.id)
+            .single();
+        
+        const redirectPage = (userProfile?.role === 'cashier' || userProfile?.role === 'staff') 
+            ? 'inventory.html' 
+            : 'dashboard.html';
+        window.location.href = redirectPage;
         return;
     }
     
@@ -322,14 +344,19 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
         // Reset failed login attempts on successful login
         localStorage.removeItem('loginAttempts');
         
+        // Redirect based on role
+        const redirectPage = (userData?.role === 'cashier' || userData?.role === 'staff') 
+            ? 'inventory.html' 
+            : 'dashboard.html';
+        
         if (window.utils && window.utils.showToast) {
             window.utils.showToast('Welcome back! Logging you in...', 'success');
             setTimeout(() => {
-                window.location.href = 'dashboard.html';
+                window.location.href = redirectPage;
             }, 1000);
         } else {
             alert('✅ Login successful! Welcome back.');
-            window.location.href = 'dashboard.html';
+            window.location.href = redirectPage;
         }
         
     } catch (error) {
