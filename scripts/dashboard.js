@@ -5,6 +5,11 @@ let categoryChart = null;
 document.addEventListener('DOMContentLoaded', async () => {
     const session = await window.authHelpers.requireAuth();
     if (!session) return;
+    
+    // Check role access - only admin and manager can access dashboard
+    const hasAccess = await window.authHelpers.requireRole(['admin', 'manager']);
+    if (!hasAccess) return;
+    
     initializeCharts();
     await loadDashboardStats();
     await loadRecentActivity();
