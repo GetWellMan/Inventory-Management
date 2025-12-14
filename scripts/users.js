@@ -8,6 +8,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Require authentication
     await window.authHelpers.requireAuth();
     
+    // Check role access - only admin and manager can access user management
+    const hasAccess = await window.authHelpers.requireRole(['admin', 'manager']);
+    if (!hasAccess) return;
+    
     // Load users
     await loadUsers();
     
