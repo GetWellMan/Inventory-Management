@@ -63,7 +63,13 @@ async function loadSidebar() {
             
             // Load user info and apply role-based access control
             await loadUserInfo();
-            await applyRoleBasedAccess();
+            console.log('About to apply role-based access...');
+            try {
+                await applyRoleBasedAccess();
+                console.log('Role-based access applied successfully');
+            } catch (error) {
+                console.error('ERROR in applyRoleBasedAccess:', error);
+            }
             await updateLowStockIndicator();
 
             // Setup mobile menu - MUST BE AFTER DOM IS LOADED
@@ -120,17 +126,21 @@ async function loadUserInfo() {
 }
 
 async function applyRoleBasedAccess() {
-    // Wait for user role to be loaded
-    let attempts = 0;
-    while (!window.currentUserRole && attempts < 20) {
-        await new Promise(resolve => setTimeout(resolve, 100));
-        attempts++;
-    }
-    
-    const userRole = window.currentUserRole || 'staff';
-    console.log('=== ROLE-BASED ACCESS CONTROL ===');
-    console.log('Current User Role:', userRole);
-    console.log('window.currentUserRole:', window.currentUserRole);
+    try {
+        console.log('applyRoleBasedAccess: STARTING');
+        
+        // Wait for user role to be loaded
+        let attempts = 0;
+        while (!window.currentUserRole && attempts < 20) {
+            await new Promise(resolve => setTimeout(resolve, 100));
+            attempts++;
+        }
+        
+        const userRole = window.currentUserRole || 'staff';
+        console.log('=== ROLE-BASED ACCESS CONTROL ===');
+        console.log('Current User Role:', userRole);
+        console.log('window.currentUserRole:', window.currentUserRole);
+        console.log('Attempts to load role:', attempts);
     
     // Apply to both desktop and mobile nav items
     const navItems = document.querySelectorAll('.nav-item[data-permission], .mobile-nav-item[data-permission]');
@@ -156,13 +166,18 @@ async function applyRoleBasedAccess() {
         console.log(`  -> Is allowed: ${isAllowed}`);
         
         if (!isAllowed) {
-            item.style.display = 'none';
-            item.style.visibility = 'hidden';
-            item.style.height = '0';
-            item.style.overflow = 'hidden';
-            item.style.margin = '0';
-            item.style.padding = '0';
-            console.log(`  -> HIDING this item`);
+            // Multiple methods to ensure hiding
+            item.style.setProperty('display', 'none', 'important');
+            item.style.setProperty('visibility', 'hidden', 'important');
+            item.style.setProperty('height', '0', 'important');
+            item.style.setProperty('overflow', 'hidden', 'important');
+            item.style.setProperty('margin', '0', 'important');
+            item.style.setProperty('padding', '0', 'important');
+            item.style.setProperty('opacity', '0', 'important');
+            item.style.setProperty('pointer-events', 'none', 'important');
+            item.classList.add('role-hidden');
+            item.remove(); // Actually remove from DOM
+            console.log(`  -> HIDING and REMOVING this item`);
         } else {
             console.log(`  -> Keeping visible`);
         }
@@ -191,6 +206,13 @@ async function applyRoleBasedAccess() {
             section.style.display = 'none';
         }
     });
+    
+    console.log('=== ROLE-BASED ACCESS CONTROL COMPLETE ===');
+    
+    } catch (error) {
+        console.error('ERROR in applyRoleBasedAccess:', error);
+        throw error;
+    }
 }
 
 async function checkLowStockItems() {
