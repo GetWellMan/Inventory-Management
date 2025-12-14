@@ -3,6 +3,11 @@ console.log('=== PROFESSIONAL REPORTS SCRIPT LOADING ===');
 document.addEventListener('DOMContentLoaded', async function() {
     console.log('=== DOM CONTENT LOADED ===');
     
+    // Require authentication and role check
+    await window.authHelpers.requireAuth();
+    const hasAccess = await window.authHelpers.requireRole(['admin', 'manager']);
+    if (!hasAccess) return;
+    
     // Check jsPDF library
     let jsPDFConstructor = null;
     if (window.jspdf && window.jspdf.jsPDF) {
