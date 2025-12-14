@@ -117,8 +117,8 @@ async function loadUserInfo() {
         }
         updateUserDisplay(userData, user.email);
         
-        // Store user role for access control
-        window.currentUserRole = userData?.role || 'staff';
+        // Store user role for access control (normalize to lowercase)
+        window.currentUserRole = (userData?.role || 'staff').toLowerCase();
 
     } catch (error) {
         console.error('Error loading user info:', error);
@@ -136,7 +136,7 @@ async function applyRoleBasedAccess() {
             attempts++;
         }
         
-        const userRole = window.currentUserRole || 'staff';
+        const userRole = (window.currentUserRole || 'staff').toLowerCase();
         console.log('=== ROLE-BASED ACCESS CONTROL ===');
         console.log('Current User Role:', userRole);
         console.log('window.currentUserRole:', window.currentUserRole);
@@ -159,7 +159,7 @@ async function applyRoleBasedAccess() {
                 return;
             }
             
-            const allowedRoles = permissionAttr.split(',').map(role => role.trim());
+            const allowedRoles = permissionAttr.split(',').map(role => role.trim().toLowerCase());
             const isAllowed = allowedRoles.includes(userRole);
             
             console.log(`  -> Allowed roles: [${allowedRoles.join(', ')}]`);
