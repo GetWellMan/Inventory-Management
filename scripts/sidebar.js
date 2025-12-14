@@ -122,24 +122,49 @@ async function loadUserInfo() {
 async function applyRoleBasedAccess() {
     // Wait for user role to be loaded
     let attempts = 0;
-    while (!window.currentUserRole && attempts < 10) {
+    while (!window.currentUserRole && attempts < 20) {
         await new Promise(resolve => setTimeout(resolve, 100));
         attempts++;
     }
     
     const userRole = window.currentUserRole || 'staff';
-    console.log('Applying role-based access for role:', userRole);
+    console.log('=== ROLE-BASED ACCESS CONTROL ===');
+    console.log('Current User Role:', userRole);
+    console.log('window.currentUserRole:', window.currentUserRole);
     
     // Apply to both desktop and mobile nav items
     const navItems = document.querySelectorAll('.nav-item[data-permission], .mobile-nav-item[data-permission]');
+    console.log('Found nav items:', navItems.length);
     
-    navItems.forEach(item => {
-        const allowedRoles = item.getAttribute('data-permission').split(',').map(role => role.trim());
+    navItems.forEach((item, index) => {
+        const permissionAttr = item.getAttribute('data-permission');
+        console.log(`Item ${index}:`, {
+            text: item.textContent.trim(),
+            permissionAttr: permissionAttr,
+            href: item.getAttribute('href')
+        });
+        
+        if (!permissionAttr) {
+            console.log(`  -> No permission attribute, keeping visible`);
+            return;
+        }
+        
+        const allowedRoles = permissionAttr.split(',').map(role => role.trim());
         const isAllowed = allowedRoles.includes(userRole);
-        console.log('Nav item:', item.textContent.trim(), 'Allowed roles:', allowedRoles, 'User role:', userRole, 'Is allowed:', isAllowed);
+        
+        console.log(`  -> Allowed roles: [${allowedRoles.join(', ')}]`);
+        console.log(`  -> Is allowed: ${isAllowed}`);
         
         if (!isAllowed) {
             item.style.display = 'none';
+            item.style.visibility = 'hidden';
+            item.style.height = '0';
+            item.style.overflow = 'hidden';
+            item.style.margin = '0';
+            item.style.padding = '0';
+            console.log(`  -> HIDING this item`);
+        } else {
+            console.log(`  -> Keeping visible`);
         }
     });
     
