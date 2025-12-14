@@ -240,18 +240,22 @@ async function handleUserSubmit(e) {
             
             if (authError) throw authError;
             
-            // Create user profile
+            // Use upsert to avoid primary key conflict if user already exists
             const { error: profileError } = await window.supabaseClient
                 .from('users')
-                .insert([{
+                .upsert([{
                     user_id: authData.user.id,
                     first_name: firstName,
                     last_name: lastName,
                     email: email,
                     phone_number: phone || null,
                     role: role,
-                    is_active: isActive
-                }]);
+                    is_active: isActive,
+                    created_at: new Date().toISOString(),
+                    updated_at: new Date().toISOString()
+                }], {
+                    onConflict: 'user_id'
+                });
             
             if (profileError) throw profileError;
             showToast('User created successfully', 'success');
