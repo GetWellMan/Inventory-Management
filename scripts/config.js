@@ -31,6 +31,45 @@ async function signOut() {
     return error;
 }
 
+async function getUserRole() {
+    try {
+        const { data: { user } } = await supabaseClient.auth.getUser();
+        if (!user) return null;
+        
+        const { data: userData, error } = await supabaseClient
+            .from('users')
+            .select('role')
+            .eq('user_id', user.id)
+            .single();
+        
+        if (error) {
+            console.error('Error fetching user role:', error);
+            return null;
+        }
+        
+        return userData?.role?.toLowerCase() || 'staff';
+    } catch (error) {
+        console.error('Error in getUserRole:', error);
+        return null;
+    }
+}
+
+async function requireRole(allowedRoles = []) {
+    const session = await requireAuth();
+    if (!session) return false;
+    
+    const userRole = await getUserRole();
+    const normalizedAllowedRoles = allowedRoles.map(r => r.toLowerCase());
+    
+    if (!normalizedAllowedRoles.includes(userRole)) {
+        alert('Access Denied: You do not have permission to access this page.');
+        window.location.href = '../pages/inventory.html';
+        return false;
+    }
+    
+    return true;
+}
+
 // Set up sign out button listener
 document.addEventListener('DOMContentLoaded', () => {
     const signOutBtn = document.querySelector('.sign-out-btn');
@@ -48,5 +87,7 @@ window.authHelpers = {
     checkAuth,
     requireAuth,
     getCurrentUser,
-    signOut
+    signOut,
+    getUserRole,
+    requireRole
 };
