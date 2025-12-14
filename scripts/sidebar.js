@@ -32,23 +32,75 @@ const sidebarConfig = [
         title: 'User Management',
         icon: 'fas fa-users',
         path: 'pages/users.html',
-        permission: ['admin', 'manager']
+        permission: ['admin']
     },
     {
         id: 'audit-logs',
         title: 'Audit Logs',
         icon: 'fas fa-clipboard-list',
         path: 'pages/audit_logs.html',
-        permission: ['admin', 'manager']
+        permission: ['admin']
     }
 ];
 
 async function loadSidebar() {
     try {
-        const response = await fetch('../components/sidebar.html');
-        const sidebarContent = await response.text();
-        const appContainer = document.querySelector('.app-container');
+        // Get user role FIRST before loading sidebar
+        const userRole = await getUserRole();
+        console.log('✓ User role fetched:', userRole);
+        window.currentUserRole = userRole;
         
+        // Fetch sidebar HTML
+        const response = await fetch('../components/sidebar.html');
+        let sidebarContent = await response.text();
+        
+        // Parse HTML and filter based on role BEFORE inserting into DOM
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(sidebarContent, 'text/html');
+        
+        // Remove unauthorized nav items from both desktop and mobile
+        const allNavItems = doc.querySelectorAll('.nav-item[data-permission], .mobile-nav-item[data-permission]');
+        
+        console.log(`Found ${allNavItems.length} nav items to filter`);
+        
+        allNavItems.forEach(item => {
+            const permissionAttr = item.getAttribute('data-permission');
+            if (permissionAttr) {
+                const allowedRoles = permissionAttr.split(',').map(r => r.trim().toLowerCase());
+                const userRoleLower = userRole.toLowerCase();
+                const isAllowed = allowedRoles.includes(userRoleLower);
+                
+                const itemText = item.textContent.trim().split('\n')[0];
+                
+                console.log(`Checking: ${itemText}`);
+                console.log(`  Required roles: ${allowedRoles.join(', ')}`);
+                console.log(`  User role: ${userRoleLower}`);
+                console.log(`  Access granted: ${isAllowed}`);
+                
+                if (!isAllowed) {
+                    console.log(`  ❌ REMOVING this item`);
+                    item.remove(); // Completely remove from DOM
+                } else {
+                    console.log(`  ✅ KEEPING this item`);
+                }
+            }
+        });
+        
+        // Remove empty sections
+        const sections = doc.querySelectorAll('.sidebar-section, .mobile-nav-section');
+        sections.forEach(section => {
+            const items = section.querySelectorAll('.nav-item, .mobile-nav-item');
+            if (items.length === 0) {
+                console.log('Removing empty section');
+                section.remove();
+            }
+        });
+        
+        // Convert back to HTML string
+        sidebarContent = doc.body.innerHTML;
+        
+        // Now insert the filtered sidebar
+        const appContainer = document.querySelector('.app-container');
         if (appContainer) {
             appContainer.insertAdjacentHTML('afterbegin', sidebarContent);
             
@@ -61,36 +113,53 @@ async function loadSidebar() {
                 }
             });
             
-            // Load user info and apply role-based access control
+            // Load user display info
             await loadUserInfo();
-            console.log('About to apply role-based access...');
-            try {
-                await applyRoleBasedAccess();
-                console.log('Role-based access applied successfully');
-            } catch (error) {
-                console.error('ERROR in applyRoleBasedAccess:', error);
-            }
             await updateLowStockIndicator();
-
-            // Setup mobile menu - MUST BE AFTER DOM IS LOADED
             setupMobileMenu();
-
-            // Setup sign out buttons
             setupSignOutButtons();
-
+            
             // Start syncing user info
             syncUserInfo();
             setInterval(syncUserInfo, 1000);
 
-            console.log('Sidebar loaded successfully');
+            console.log('✅ Sidebar loaded and filtered successfully');
             
-            // Trigger mobile responsive initialization after sidebar is loaded
             if (window.mobileResponsive) {
                 window.mobileResponsive.init();
             }
         }
     } catch (error) {
         console.error('Error loading sidebar:', error);
+    }
+}
+
+async function getUserRole() {
+    try {
+        const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
+        
+        if (authError) throw authError;
+        if (!user) {
+            console.warn('No authenticated user found');
+            return 'staff';
+        }
+
+        const { data: userData, error: dbError } = await supabaseClient
+            .from('users')
+            .select('role')
+            .eq('user_id', user.id)
+            .single();
+
+        if (dbError) {
+            console.error('Error fetching user role:', dbError);
+            return 'staff';
+        }
+        
+        return (userData?.role || 'staff').toLowerCase();
+
+    } catch (error) {
+        console.error('Error getting user role:', error);
+        return 'staff';
     }
 }
 
@@ -115,94 +184,11 @@ async function loadUserInfo() {
             updateUserDisplay(null, user.email);
             return;
         }
-        updateUserDisplay(userData, user.email);
         
-        // Store user role for access control (normalize to lowercase)
-        window.currentUserRole = (userData?.role || 'staff').toLowerCase();
+        updateUserDisplay(userData, user.email);
 
     } catch (error) {
         console.error('Error loading user info:', error);
-    }
-}
-
-async function applyRoleBasedAccess() {
-    console.log('applyRoleBasedAccess: STARTING');
-    
-    try {
-        // Wait for user role to be loaded
-        let attempts = 0;
-        while (!window.currentUserRole && attempts < 20) {
-            await new Promise(resolve => setTimeout(resolve, 100));
-            attempts++;
-        }
-        
-        const userRole = (window.currentUserRole || 'staff').toLowerCase();
-        console.log('=== ROLE-BASED ACCESS CONTROL ===');
-        console.log('Current User Role:', userRole);
-        console.log('window.currentUserRole:', window.currentUserRole);
-        console.log('Attempts to load role:', attempts);
-        
-        // Apply to both desktop and mobile nav items
-        const navItems = document.querySelectorAll('.nav-item[data-permission], .mobile-nav-item[data-permission]');
-        console.log('Found nav items:', navItems.length);
-        
-        navItems.forEach((item, index) => {
-            const permissionAttr = item.getAttribute('data-permission');
-            console.log(`Item ${index}:`, {
-                text: item.textContent.trim(),
-                permissionAttr: permissionAttr,
-                href: item.getAttribute('href')
-            });
-            
-            if (!permissionAttr) {
-                console.log(`  -> No permission attribute, keeping visible`);
-                return;
-            }
-            
-            const allowedRoles = permissionAttr.split(',').map(role => role.trim().toLowerCase());
-            const isAllowed = allowedRoles.includes(userRole);
-            
-            console.log(`  -> Allowed roles: [${allowedRoles.join(', ')}]`);
-            console.log(`  -> Is allowed: ${isAllowed}`);
-            
-            if (!isAllowed) {
-                // Remove from DOM
-                item.remove();
-                console.log(`  -> REMOVED this item from DOM`);
-            } else {
-                console.log(`  -> Keeping visible`);
-            }
-        });
-        
-        // Hide empty section headers (desktop)
-        const sidebarSections = document.querySelectorAll('.sidebar-section');
-        sidebarSections.forEach(section => {
-            const visibleItems = Array.from(section.querySelectorAll('.nav-item')).filter(item => {
-                return item.parentNode !== null; // Check if item still exists in DOM
-            });
-            
-            if (visibleItems.length === 0) {
-                section.style.display = 'none';
-            }
-        });
-
-        // Hide empty mobile sections
-        const mobileSections = document.querySelectorAll('.mobile-nav-section');
-        mobileSections.forEach(section => {
-            const visibleItems = Array.from(section.querySelectorAll('.mobile-nav-item')).filter(item => {
-                return item.parentNode !== null; // Check if item still exists in DOM
-            });
-            
-            if (visibleItems.length === 0) {
-                section.style.display = 'none';
-            }
-        });
-        
-        console.log('=== ROLE-BASED ACCESS CONTROL COMPLETE ===');
-        
-    } catch (error) {
-        console.error('ERROR in applyRoleBasedAccess:', error);
-        throw error;
     }
 }
 
@@ -213,7 +199,6 @@ async function checkLowStockItems() {
             .select('quantity') 
             .lt('quantity', 10)
             .gt('quantity', 0);
-
         return lowStockItems && lowStockItems.length > 0;
     } catch (error) {
         console.error('Error checking low stock items:', error);
@@ -227,7 +212,6 @@ async function checkOutOfStockItems() {
             .from('inventory_stock')
             .select('quantity')
             .eq('quantity', 0);
-
         return outOfStockItems && outOfStockItems.length > 0;
     } catch (error) {
         console.error('Error checking out of stock items:', error);
@@ -262,7 +246,6 @@ async function updateLowStockIndicator() {
 }
 
 function updateUserDisplay(userData, fallbackEmail) {
-    // Update both desktop and mobile user displays
     const userNameElements = document.querySelectorAll('.user-name, .mobile-user-name');
     const userRoleElements = document.querySelectorAll('.user-role, .mobile-user-role');
 
@@ -292,7 +275,6 @@ function updateUserDisplay(userData, fallbackEmail) {
     }
 }
 
-// Setup mobile menu functionality
 function setupMobileMenu() {
     const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
     const mobileNavDropdown = document.getElementById('mobile-nav-dropdown');
@@ -303,12 +285,10 @@ function setupMobileMenu() {
         return;
     }
 
-    // Toggle mobile menu
     mobileMenuToggle.addEventListener('click', function(e) {
         e.stopPropagation();
         mobileNavDropdown.classList.toggle('open');
         
-        // Change icon
         const icon = this.querySelector('i');
         if (mobileNavDropdown.classList.contains('open')) {
             icon.classList.remove('fa-bars');
@@ -319,7 +299,6 @@ function setupMobileMenu() {
         }
     });
 
-    // Close menu when clicking on a nav item
     mobileNavItems.forEach(item => {
         item.addEventListener('click', function() {
             if (mobileNavDropdown) {
@@ -333,7 +312,6 @@ function setupMobileMenu() {
         });
     });
 
-    // Close menu when clicking outside
     document.addEventListener('click', function(event) {
         if (mobileNavDropdown && mobileMenuToggle) {
             const isClickInside = mobileNavDropdown.contains(event.target) || 
@@ -351,7 +329,6 @@ function setupMobileMenu() {
     });
 }
 
-// Setup sign out functionality for both desktop and mobile
 function setupSignOutButtons() {
     const signOutBtns = document.querySelectorAll('.sign-out-btn, .mobile-sign-out-btn');
     
@@ -359,14 +336,11 @@ function setupSignOutButtons() {
         btn.addEventListener('click', async (e) => {
             e.preventDefault();
             
-            // Confirm logout
-            const confirmLogout = confirm('Are you sure you want to sign out?');
-            if (!confirmLogout) {
+            if (!confirm('Are you sure you want to sign out?')) {
                 return;
             }
             
             try {
-                // Change button text to show loading
                 const originalHTML = btn.innerHTML;
                 btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Signing out...</span>';
                 btn.style.pointerEvents = 'none';
@@ -374,7 +348,6 @@ function setupSignOutButtons() {
                 const { error } = await supabaseClient.auth.signOut();
                 if (error) throw error;
                 
-                // Show success message and wait before redirect
                 if (window.utils && window.utils.showToast) {
                     window.utils.showToast('Signing out...', 'success');
                     setTimeout(() => {
@@ -400,7 +373,6 @@ function setupSignOutButtons() {
     });
 }
 
-// Sync user info between desktop and mobile
 function syncUserInfo() {
     const desktopUserName = document.querySelector('.sidebar .user-name');
     const desktopUserRole = document.querySelector('.sidebar .user-role');
