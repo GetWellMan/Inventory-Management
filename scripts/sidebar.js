@@ -14,13 +14,6 @@ const sidebarConfig = [
         permission: ['admin', 'manager', 'cashier', 'staff']
     },
     {
-        id: 'ocr',
-        title: 'OCR Processing',
-        icon: 'fas fa-file-invoice',
-        path: 'pages/ocr.html',
-        permission: ['admin', 'manager', 'cashier', 'staff']
-    },
-    {
         id: 'reports',
         title: 'Reports',
         icon: 'fas fa-file-alt',
