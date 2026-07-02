@@ -17,8 +17,8 @@ app.use(cors({
       'http://localhost:5500',
       'http://127.0.0.1:3000',
       'http://localhost:3000',
-      'https://inventory-management-2-fnr8.onrender.com',
-      'https://inventory-management-2-fnr8.onrender.com/pages/auth.html'
+      'http://127.0.0.1:3001',
+      'http://localhost:3001'
     ];
     
     if (allowedOrigins.indexOf(origin) !== -1) {
@@ -50,7 +50,7 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`\n✅ Server running on https://inventory-management-2-fnr8.onrender.com or http://localhost:${PORT}`);
+  console.log(`\n✅ Server running on http://localhost:${PORT}`);
   console.log(`📧 Email: ${process.env.EMAIL_USER}`);
   console.log(`🗄️  Database: ${process.env.SUPABASE_URL}`);
   console.log(`🌐 CORS enabled for development`);

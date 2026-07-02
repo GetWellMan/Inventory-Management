@@ -3,29 +3,22 @@ class MobileResponsive {
         this.sidebarOpen = false;
         this.isMobile = window.innerWidth <= 768;
         this.initialized = false;
-        this.init();
     }
 
     init() {
-        // Wait for sidebar to be loaded before initializing
-        const checkSidebar = setInterval(() => {
-            const sidebar = document.querySelector('.sidebar');
-            if (sidebar && !this.initialized) {
-                clearInterval(checkSidebar);
-                this.initialized = true;
-                this.setupEventListeners();
-                this.handleResize();
-                console.log('Mobile responsive initialized');
-            }
-        }, 100);
+        if (this.initialized) {
+            return;
+        }
 
-        // Timeout after 5 seconds
-        setTimeout(() => {
-            clearInterval(checkSidebar);
-            if (!this.initialized) {
-                console.warn('Sidebar not found after 5 seconds');
-            }
-        }, 5000);
+        const sidebar = document.querySelector('.sidebar');
+        if (!sidebar) {
+            window.addEventListener('sidebar:loaded', () => this.init(), { once: true });
+            return;
+        }
+
+        this.initialized = true;
+        this.setupEventListeners();
+        this.handleResize();
     }
 
     setupEventListeners() {
@@ -153,9 +146,10 @@ class MobileResponsive {
 // Initialize after a slight delay to ensure DOM is ready
 function initMobileResponsive() {
     if (!window.mobileResponsive) {
-        console.log('Initializing mobile responsive...');
         window.mobileResponsive = new MobileResponsive();
     }
+
+    window.mobileResponsive.init();
 }
 
 // Try multiple initialization methods
@@ -166,4 +160,6 @@ if (document.readyState === 'loading') {
 }
 
 // Also try after a short delay as fallback
-setTimeout(initMobileResponsive, 500);
+if (document.querySelector('.sidebar')) {
+    initMobileResponsive();
+}

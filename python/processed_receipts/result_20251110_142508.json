@@ -1,8 +1,0 @@
-{
-  "storeName": "ABC SUPPLIERS INC",
-  "items": [],
-  "totalAmount": 0.0,
-  "receiptDate": "11/05/2025",
-  "receiptType": "template",
-  "rawText": "ABC SUPPLIERS INC\r\n123 Business St, Metro Manila\r\nTel: (02) 1234-5678\r\nReceipt No: SIR-2024-1001\r\nDate: 11/05/2025\r\nCashier: Maria Santos\r\nITEM\r\nCoffee Beans Premium\r\nFresh Milk IL\r\nWhite Sugar 1 kg\r\nAll Purpose Flour\r\nCooking Oil IL\r\nTable Salt\r\nSUBTOTAL:\r\nVAT (12%):\r\nQTY PRICE\r\nlx\r\n450.00\r\n375.00\r\n120.00\r\n200.00\r\n540.00\r\n25.00\r\n1,710.00\r\n205.20\r\n"
-}

@@ -25,8 +25,6 @@ let currentStockFilters = {
 // Current active view
 let currentView = 'audit'; // 'audit' or 'stock'
 
-const supabase = supabaseClient;
-
 // ===== TAB SWITCHING =====
 function switchToAuditLogs() {
     currentView = 'audit';
@@ -49,17 +47,17 @@ function switchToStockMovements() {
 // ===== AUDIT LOGS FUNCTIONS (Original) =====
 async function populateFilterDropdowns() {
     try {
-        const { data: categories } = await supabase
+        const { data: categories } = await supabaseClient
             .from('audit_logs')
             .select('table_affected')
             .not('table_affected', 'is', null);
 
-        const { data: actions } = await supabase
+        const { data: actions } = await supabaseClient
             .from('audit_logs')
             .select('action_type')
             .not('action_type', 'is', null);
 
-        const { data: users } = await supabase
+        const { data: users } = await supabaseClient
             .from('users')
             .select('role')
             .not('role', 'is', null);
@@ -107,7 +105,7 @@ async function loadAuditLogs() {
         const startRange = (currentPage - 1) * logsPerPage;
         const endRange = startRange + logsPerPage - 1;
 
-        let query = supabase
+        let query = supabaseClient
             .from('audit_logs')
             .select('*', { count: 'exact' });
 
@@ -141,7 +139,7 @@ async function loadAuditLogs() {
         
         let usersMap = {};
         if (userIds.length > 0) {
-            const { data: usersData } = await supabase
+            const { data: usersData } = await supabaseClient
                 .from('users')
                 .select('user_id, first_name, last_name, role')
                 .in('user_id', userIds);
@@ -309,7 +307,7 @@ async function loadStockMovements() {
         const startRange = (currentStockPage - 1) * logsPerPage;
         const endRange = startRange + logsPerPage - 1;
 
-        let query = supabase
+        let query = supabaseClient
             .from('stock_movements')
             .select(`
                 *,
@@ -342,7 +340,7 @@ async function loadStockMovements() {
         
         let usersMap = {};
         if (userIds.length > 0) {
-            const { data: usersData } = await supabase
+            const { data: usersData } = await supabaseClient
                 .from('users')
                 .select('user_id, first_name, last_name')
                 .in('user_id', userIds);
@@ -484,7 +482,7 @@ async function exportAuditLogs() {
         exportButton.textContent = 'Exporting...';
         exportButton.disabled = true;
 
-        const { data: logs, error } = await supabase
+        const { data: logs, error } = await supabaseClient
             .from('audit_logs')
             .select('*')
             .order('action_timestamp', { ascending: false });
@@ -492,7 +490,7 @@ async function exportAuditLogs() {
         if (error) throw error;
 
         const userIds = Array.from(new Set(logs.map(log => log.user_id).filter(Boolean)));
-        const { data: usersData } = await supabase
+        const { data: usersData } = await supabaseClient
             .from('users')
             .select('user_id, first_name, last_name, role')
             .in('user_id', userIds);
@@ -531,7 +529,7 @@ async function exportStockMovements() {
         exportButton.textContent = 'Exporting...';
         exportButton.disabled = true;
 
-        const { data: movements, error } = await supabase
+        const { data: movements, error } = await supabaseClient
             .from('stock_movements')
             .select(`
                 *,
@@ -542,7 +540,7 @@ async function exportStockMovements() {
         if (error) throw error;
 
         const userIds = Array.from(new Set(movements.map(m => m.performed_by).filter(Boolean)));
-        const { data: usersData } = await supabase
+        const { data: usersData } = await supabaseClient
             .from('users')
             .select('user_id, first_name, last_name')
             .in('user_id', userIds);

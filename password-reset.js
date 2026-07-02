@@ -89,9 +89,9 @@ router.post('/send-otp', async (req, res) => {
 
     // Send email with OTP
     const mailOptions = {
-      from: `"Inventory System" <${process.env.EMAIL_USER}>`,
+      from: `"Amacar Hardware" <${process.env.EMAIL_USER}>`,
       to: email,
-      subject: 'Password Reset OTP - Inventory Management System',
+      subject: 'Password Reset OTP - Amacar Hardware Inventory System',
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="text-align: center; margin-bottom: 30px;">
@@ -278,7 +278,7 @@ router.post('/reset-password', async (req, res) => {
     // Send confirmation email
     try {
       await transporter.sendMail({
-        from: `"Inventory System" <${process.env.EMAIL_USER}>`,
+        from: `"Amacar Hardware" <${process.env.EMAIL_USER}>`,
         to: email,
         subject: 'Password Changed Successfully',
         html: `
