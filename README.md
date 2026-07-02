@@ -1,2 +1,2 @@
-# InventoryManagementSystem
-A Inventory Management System for stock monitoring and control. It includes analytics for sales trends and forecasting, plus low-stock alerts.
+# Amacar Hardware Inventory System
+A stock monitoring and control system for Amacar Hardware. It includes analytics for sales trends and forecasting, plus low-stock alerts.

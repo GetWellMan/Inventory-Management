@@ -19,14 +19,24 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 async function loadUserRole() {
     try {
-        // Wait for window.currentUserRole to be set by sidebar.js
-        let attempts = 0;
-        while (!window.currentUserRole && attempts < 20) {
-            await new Promise(resolve => setTimeout(resolve, 100));
-            attempts++;
+        if (window.currentUserRole) {
+            currentUserRole = window.currentUserRole;
+            return;
         }
-        
-        currentUserRole = window.currentUserRole || 'staff';
+
+        currentUserRole = await new Promise(resolve => {
+            const handleSidebarLoaded = event => {
+                clearTimeout(fallbackTimeout);
+                resolve(event.detail?.role || window.currentUserRole || 'staff');
+            };
+
+            window.addEventListener('sidebar:loaded', handleSidebarLoaded, { once: true });
+
+            const fallbackTimeout = setTimeout(() => {
+                resolve(window.currentUserRole || 'staff');
+            }, 1500);
+        });
+
         console.log('Current user role:', currentUserRole);
     } catch (error) {
         console.error('Error loading user role:', error);
@@ -652,7 +662,7 @@ async function exportBackup() {
                 export_date: new Date().toISOString(),
                 total_products: products.length,
                 version: '1.0',
-                system: 'Inventory Management System'
+                system: 'Amacar Hardware Inventory System'
             },
             products: products.map(product => {
                 const inventory = product.inventory_stock?.[0] || product.inventory_stock || {};

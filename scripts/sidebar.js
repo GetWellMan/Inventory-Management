@@ -36,91 +36,201 @@ const sidebarConfig = [
     }
 ];
 
+const SIDEBAR_TEMPLATE_CACHE_KEY = 'sidebar-template-cache-v1';
+const SIDEBAR_USER_CACHE_PREFIX = 'sidebar-user-cache-v1:';
+
+function getSidebarState() {
+    if (!window.__sidebarState) {
+        window.__sidebarState = {
+            templatePromise: null
+        };
+    }
+
+    return window.__sidebarState;
+}
+
+function readSidebarCache(key) {
+    try {
+        return sessionStorage.getItem(key);
+    } catch (error) {
+        return null;
+    }
+}
+
+function writeSidebarCache(key, value) {
+    try {
+        sessionStorage.setItem(key, value);
+    } catch (error) {
+        // Ignore cache failures and keep rendering.
+    }
+}
+
+function removeSidebarCache(key) {
+    try {
+        sessionStorage.removeItem(key);
+    } catch (error) {
+        // Ignore cache failures.
+    }
+}
+
+async function getSidebarTemplate() {
+    const state = getSidebarState();
+
+    if (state.templatePromise) {
+        return state.templatePromise;
+    }
+
+        const cachedTemplate = readSidebarCache(SIDEBAR_TEMPLATE_CACHE_KEY);
+    if (cachedTemplate) {
+        return cachedTemplate;
+    }
+
+    state.templatePromise = fetch('../components/sidebar.html')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Failed to load sidebar template: ${response.status}`);
+            }
+
+            return response.text();
+        })
+        .then(template => {
+            writeSidebarCache(SIDEBAR_TEMPLATE_CACHE_KEY, template);
+            return template;
+        })
+        .finally(() => {
+            state.templatePromise = null;
+        });
+
+    return state.templatePromise;
+}
+
+async function getUserContext() {
+    try {
+        const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
+
+        if (authError) throw authError;
+        if (!user) {
+            return {
+                role: 'staff',
+                email: 'Guest',
+                first_name: '',
+                last_name: ''
+            };
+        }
+
+        const cacheKey = `${SIDEBAR_USER_CACHE_PREFIX}${user.id}`;
+        const cachedUser = readSidebarCache(cacheKey);
+        if (cachedUser) {
+            try {
+                return JSON.parse(cachedUser);
+            } catch (parseError) {
+                removeSidebarCache(cacheKey);
+            }
+        }
+
+        const { data: userData, error: dbError } = await supabaseClient
+            .from('users')
+            .select('first_name, last_name, email, role')
+            .eq('user_id', user.id)
+            .single();
+
+        if (dbError) {
+            console.error('Error fetching user data:', dbError);
+            return {
+                role: 'staff',
+                email: user.email,
+                first_name: '',
+                last_name: ''
+            };
+        }
+
+        const userContext = {
+            role: (userData?.role || 'staff').toLowerCase(),
+            email: userData?.email || user.email,
+            first_name: userData?.first_name || '',
+            last_name: userData?.last_name || ''
+        };
+
+        writeSidebarCache(cacheKey, JSON.stringify(userContext));
+        return userContext;
+    } catch (error) {
+        console.error('Error loading user context:', error);
+        return {
+            role: 'staff',
+            email: 'Guest',
+            first_name: '',
+            last_name: ''
+        };
+    }
+}
+
 async function loadSidebar() {
     try {
-        // Get user role FIRST before loading sidebar
-        const userRole = await getUserRole();
-        console.log('✓ User role fetched:', userRole);
+        const [userContext, initialSidebarContent] = await Promise.all([
+            getUserContext(),
+            getSidebarTemplate()
+        ]);
+        let sidebarContent = initialSidebarContent;
+
+        const userRole = userContext.role;
         window.currentUserRole = userRole;
-        
-        // Fetch sidebar HTML
-        const response = await fetch('../components/sidebar.html');
-        let sidebarContent = await response.text();
-        
-        // Parse HTML and filter based on role BEFORE inserting into DOM
+
         const parser = new DOMParser();
         const doc = parser.parseFromString(sidebarContent, 'text/html');
-        
-        // Remove unauthorized nav items from both desktop and mobile
+
         const allNavItems = doc.querySelectorAll('.nav-item[data-permission], .mobile-nav-item[data-permission]');
-        
-        console.log(`Found ${allNavItems.length} nav items to filter`);
-        
+
         allNavItems.forEach(item => {
             const permissionAttr = item.getAttribute('data-permission');
             if (permissionAttr) {
                 const allowedRoles = permissionAttr.split(',').map(r => r.trim().toLowerCase());
                 const userRoleLower = userRole.toLowerCase();
                 const isAllowed = allowedRoles.includes(userRoleLower);
-                
-                const itemText = item.textContent.trim().split('\n')[0];
-                
-                console.log(`Checking: ${itemText}`);
-                console.log(`  Required roles: ${allowedRoles.join(', ')}`);
-                console.log(`  User role: ${userRoleLower}`);
-                console.log(`  Access granted: ${isAllowed}`);
-                
+
                 if (!isAllowed) {
-                    console.log(`  ❌ REMOVING this item`);
-                    item.remove(); // Completely remove from DOM
-                } else {
-                    console.log(`  ✅ KEEPING this item`);
+                    item.remove();
                 }
             }
         });
-        
-        // Remove empty sections
+
         const sections = doc.querySelectorAll('.sidebar-section, .mobile-nav-section');
         sections.forEach(section => {
             const items = section.querySelectorAll('.nav-item, .mobile-nav-item');
             if (items.length === 0) {
-                console.log('Removing empty section');
                 section.remove();
             }
         });
-        
-        // Convert back to HTML string
+
         sidebarContent = doc.body.innerHTML;
-        
-        // Now insert the filtered sidebar
+
         const appContainer = document.querySelector('.app-container');
         if (appContainer) {
             appContainer.insertAdjacentHTML('afterbegin', sidebarContent);
-            
-            // Mark current page as active
+
             const currentPage = window.location.pathname.split('/').pop();
             const navItems = document.querySelectorAll('.nav-item, .mobile-nav-item');
             navItems.forEach(item => {
-                if (item.getAttribute('href').includes(currentPage)) {
+                const href = item.getAttribute('href') || '';
+                if (href.includes(currentPage)) {
                     item.classList.add('active');
                 }
             });
-            
-            // Load user display info
-            await loadUserInfo();
-            await updateLowStockIndicator();
+
+            updateUserDisplay(userContext, userContext.email);
+            updateLowStockIndicator();
             setupMobileMenu();
             setupSignOutButtons();
-            
-            // Start syncing user info
-            syncUserInfo();
-            setInterval(syncUserInfo, 1000);
 
-            console.log('✅ Sidebar loaded and filtered successfully');
-            
             if (window.mobileResponsive) {
                 window.mobileResponsive.init();
             }
+
+            window.dispatchEvent(new CustomEvent('sidebar:loaded', {
+                detail: {
+                    role: userRole,
+                    user: userContext
+                }
+            }));
         }
     } catch (error) {
         console.error('Error loading sidebar:', error);
@@ -214,8 +324,13 @@ async function checkOutOfStockItems() {
 
 async function updateLowStockIndicator() {
     try {
-        const hasLowStock = await checkLowStockItems();
-        const hasOutOfStock = await checkOutOfStockItems();
+        const { data: stockItems } = await supabaseClient
+            .from('inventory_stock')
+            .select('quantity')
+            .lt('quantity', 10);
+
+        const hasLowStock = Array.isArray(stockItems) && stockItems.some(item => Number(item.quantity) > 0);
+        const hasOutOfStock = Array.isArray(stockItems) && stockItems.some(item => Number(item.quantity) === 0);
         const dashboardNavItem = document.querySelector('a[href="../pages/dashboard.html"]');
         const indicatorDot = dashboardNavItem ? dashboardNavItem.querySelector('.indicator-dot') : null;
 
